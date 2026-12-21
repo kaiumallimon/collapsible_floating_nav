@@ -90,6 +90,9 @@ class _DemoPageState extends State<DemoPage> {
       body: NotificationListener<ScrollNotification>(
         onNotification: _controller.handleScrollNotification,
         child: ListView.builder(
+          physics: const BouncingScrollPhysics(
+            parent: AlwaysScrollableScrollPhysics(),
+          ),
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 140),
           itemCount: 31,
           itemBuilder: (context, i) {
