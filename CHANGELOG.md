@@ -1,3 +1,27 @@
-## 0.0.1
+## 0.1.0
 
-* TODO: Describe initial release.
+Initial release.
+
+- Floating pill bottom navigation bar with sliding selection indicator.
+- Scroll-collapse to a circular button via
+  `FloatingBottomNavbarController`, with live enable/disable and tunable
+  thresholds.
+- Detached circular back-button mode for nested routes. Collapsed while
+  nested shows only the back button; tapping it expands first.
+- Solid, glass (frosted blur), and translucent surfaces. Solid by
+  default for low-end Android performance.
+- Gradient fade behind the bar with height, color, stops, alphas, and
+  animated on/off.
+- Badges: count capped at `99+`, custom text, or dot.
+- Full style customization: colors, background, borders with color,
+  thickness and opacity (outer, selected item, badge, back button),
+  indicator gradient/border/shadows, sizes, paddings, label visibility,
+  animation durations and curves, collapsed and back button options,
+  haptics.
+- Custom item widgets, per-item colors, disabled items, tooltips,
+  semantics, builder escape hatches for item, badge, collapsed content,
+  and back button.
+- `FloatingBottomNavbarTheme` theme extension.
+- RTL and reduced-motion support.
+- Zero third-party dependencies. Example app with a live control panel
+  plus a separate go_router example.
