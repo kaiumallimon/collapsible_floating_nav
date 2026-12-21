@@ -104,4 +104,24 @@ void main() {
     expect(size.height, lessThan(150));
     expect(bottom, closeTo(600, 1));
   });
+
+  testWidgets('toggling back button does not overflow', (tester) async {
+    Widget bar(bool nested) => _app(
+          FloatingBottomNavbar(
+            items: _items,
+            selectedIndex: nested ? null : 0,
+            onBack: nested ? () {} : null,
+            onDestinationSelected: (_) {},
+          ),
+        );
+    await tester.pumpWidget(bar(false));
+    await tester.pumpWidget(bar(true));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(tester.takeException(), isNull);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(bar(false));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(tester.takeException(), isNull);
+  });
 }

@@ -367,6 +367,10 @@ class FloatingBottomNavbar extends StatelessWidget {
             ),
             curve: s.collapseCurve ?? Curves.easeOutCubic,
             width: collapsed ? (s.collapsedSize ?? 64) : expandedWidth,
+            // Clamp during the back-button toggle animation, when the
+            // pill width is still animating down but the back button
+            // already takes its space, otherwise the row overflows.
+            constraints: BoxConstraints(maxWidth: available),
             child: RepaintBoundary(
               child: DecoratedBox(
                 decoration: BoxDecoration(
