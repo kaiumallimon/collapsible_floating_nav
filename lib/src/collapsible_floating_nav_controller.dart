@@ -83,8 +83,15 @@ class FloatingBottomNavbarController {
   /// Expands the bar.
   void expand() => _collapsed.value = false;
 
-  /// Toggles the collapsed state.
-  void toggle() => _collapsed.value = !_collapsed.value;
+  /// Toggles the collapsed state. Collapsing is a no-op when
+  /// [enabled] is false.
+  void toggle() {
+    if (_collapsed.value) {
+      expand();
+    } else {
+      collapse();
+    }
+  }
 
   /// Handles a scroll notification. Returns false so notifications
   /// keep bubbling to other listeners.

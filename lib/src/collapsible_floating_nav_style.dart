@@ -163,7 +163,7 @@ class FloatingBottomNavbarStyle {
   final Color? backgroundColor;
 
   /// Background opacity for glass and translucent modes.
-  /// Defaults to 0.72 for glass and 0.92 for translucent.
+  /// Defaults to 0.55 for glass and 0.92 for translucent.
   final double? backgroundOpacity;
 
   /// Backdrop blur sigma for glass mode. Default 18.
@@ -199,8 +199,9 @@ class FloatingBottomNavbarStyle {
   /// Default [1, 0.90, 0.50, 0].
   final List<double>? fadeAlphas;
 
-  /// Extra height above the bar that the fade gradient extends into.
-  /// Defaults to [topPadding]. Larger values make a taller, softer fade.
+  /// Extra height above the bar that the fade gradient extends into,
+  /// on top of [topPadding]. Default 0. Larger values make a taller,
+  /// softer fade.
   final double? fadeHeight;
 
   /// Fade on/off cross-fade duration. Default 300ms.
