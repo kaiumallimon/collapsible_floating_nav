@@ -6,9 +6,25 @@ scroll-collapse to a single circular button. Solid surface by default for
 smooth performance on low-end Android, optional frosted-glass blur, zero
 third-party dependencies.
 
-| Light | Dark | Glass | Scroll-collapse | Nested back |
-|---|---|---|---|---|
-| ![Light](screenshots/light.jpg) | ![Dark](screenshots/dark.jpg) | ![Glass](screenshots/glass.jpg) | ![Scroll-collapse](screenshots/scroll-collapse.jpg) | ![Nested back button](screenshots/nested.jpg) |
+**Light**
+
+![Light](screenshots/cropped/light.jpg)
+
+**Dark**
+
+![Dark](screenshots/cropped/dark.jpg)
+
+**Glass**
+
+![Glass](screenshots/cropped/glass.jpg)
+
+**Scroll-collapse**
+
+![Scroll-collapse](screenshots/cropped/scroll-collapse.jpg)
+
+**Nested route, detached back button**
+
+![Nested back button](screenshots/cropped/nested.jpg)
 
 ## Features
 
