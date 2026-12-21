@@ -1,4 +1,4 @@
-import 'package:floating_bottom_navbar/floating_bottom_navbar.dart';
+import 'package:floating_pill_nav_bar/floating_pill_nav_bar.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 
@@ -75,6 +75,11 @@ class _DemoPageState extends State<DemoPage> {
       icon: FluentIcons.person_24_regular,
       selectedIcon: FluentIcons.person_24_filled,
       label: 'Profile',
+    ),
+    const FloatingBottomNavItem(
+      icon: FluentIcons.heart_24_regular,
+      selectedIcon: FluentIcons.heart_24_filled,
+      label: 'Favorites',
     ),
   ];
 

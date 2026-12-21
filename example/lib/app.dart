@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'demo_page.dart';
 import 'theme.dart';
 
-/// Example app demonstrating floating_bottom_navbar.
+/// Example app demonstrating floating_pill_nav_bar.
 class ExampleApp extends StatefulWidget {
   /// Creates the example app.
   const ExampleApp({super.key});
@@ -19,7 +19,7 @@ class _ExampleAppState extends State<ExampleApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'floating_bottom_navbar example',
+      title: 'floating_pill_nav_bar example',
       debugShowCheckedModeBanner: false,
       themeMode: _themeMode,
       theme: exampleTheme(Brightness.light, seedColor: _accent),

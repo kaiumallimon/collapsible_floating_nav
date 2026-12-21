@@ -1,5 +1,5 @@
 
-import 'package:floating_bottom_navbar_example/go_router_example.dart';
+import 'package:floating_pill_nav_bar_example/go_router_example.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

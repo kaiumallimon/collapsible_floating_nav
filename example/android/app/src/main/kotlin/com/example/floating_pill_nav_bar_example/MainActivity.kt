@@ -1,4 +1,4 @@
-package com.example.floating_bottom_navbar_example
+package com.example.floating_pill_nav_bar_example
 
 import io.flutter.embedding.android.FlutterActivity
 

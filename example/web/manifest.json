@@ -1,6 +1,6 @@
 {
-    "name": "floating_bottom_navbar_example",
-    "short_name": "floating_bottom_navbar_example",
+    "name": "floating_pill_nav_bar_example",
+    "short_name": "floating_pill_nav_bar_example",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

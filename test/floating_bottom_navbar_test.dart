@@ -1,4 +1,4 @@
-import 'package:floating_bottom_navbar/floating_bottom_navbar.dart';
+import 'package:floating_pill_nav_bar/floating_pill_nav_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -150,5 +150,19 @@ void main() {
     await tester.tap(find.byIcon(Icons.chevron_left));
     expect(expanded, isTrue);
     expect(backed, isFalse);
+  });
+
+  test('more than 5 items is rejected', () {
+    expect(
+      () => FloatingBottomNavbar(
+        items: List.generate(
+          6,
+          (i) => FloatingBottomNavItem(icon: Icons.circle, label: 'Item $i'),
+        ),
+        selectedIndex: 0,
+        onDestinationSelected: (_) {},
+      ),
+      throwsAssertionError,
+    );
   });
 }

@@ -3,7 +3,7 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
-import 'floating_bottom_navbar_style.dart';
+import 'floating_pill_nav_bar_style.dart';
 
 /// App-wide default style for `FloatingBottomNavbar`.
 ///

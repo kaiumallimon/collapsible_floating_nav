@@ -1,11 +1,11 @@
-import 'package:floating_bottom_navbar/floating_bottom_navbar.dart';
+import 'package:floating_pill_nav_bar/floating_pill_nav_bar.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import 'theme.dart';
 
-/// Separate go_router example for floating_bottom_navbar.
+/// Separate go_router example for floating_pill_nav_bar.
 ///
 /// Run it with:
 ///
@@ -27,7 +27,7 @@ class GoRouterExampleApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
-      title: 'floating_bottom_navbar go_router example',
+      title: 'floating_pill_nav_bar go_router example',
       debugShowCheckedModeBanner: false,
       theme: exampleTheme(Brightness.light),
       darkTheme: exampleTheme(Brightness.dark),
