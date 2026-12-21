@@ -6,6 +6,6 @@ void main() {
     await tester.pumpWidget(const ExampleApp());
     expect(find.text('Control panel'), findsOneWidget);
     expect(find.text('Home'), findsWidgets);
-    expect(find.text('Messages'), findsOneWidget);
+    expect(find.text('Notifications'), findsOneWidget);
   });
 }

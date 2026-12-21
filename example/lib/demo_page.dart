@@ -45,20 +45,20 @@ class _DemoPageState extends State<DemoPage> {
       label: 'Home',
     ),
     const FloatingBottomNavItem(
-      icon: FluentIcons.stethoscope_24_regular,
-      selectedIcon: FluentIcons.stethoscope_24_filled,
-      label: 'Doctors',
-    ),
-    const FloatingBottomNavItem(
-      icon: FluentIcons.pill_24_regular,
-      selectedIcon: FluentIcons.pill_24_filled,
-      label: 'Medicines',
+      icon: FluentIcons.search_24_regular,
+      selectedIcon: FluentIcons.search_24_filled,
+      label: 'Search',
     ),
     FloatingBottomNavItem(
-      icon: FluentIcons.chat_24_regular,
-      selectedIcon: FluentIcons.chat_24_filled,
-      label: 'Messages',
+      icon: FluentIcons.alert_24_regular,
+      selectedIcon: FluentIcons.alert_24_filled,
+      label: 'Notifications',
       badgeCount: _badge,
+    ),
+    const FloatingBottomNavItem(
+      icon: FluentIcons.person_24_regular,
+      selectedIcon: FluentIcons.person_24_filled,
+      label: 'Profile',
     ),
   ];
 
@@ -228,7 +228,7 @@ class _DemoPageState extends State<DemoPage> {
             const SizedBox(height: 12),
             Row(
               children: [
-                const Text('Messages badge'),
+                const Text('Notifications badge'),
                 const Spacer(),
                 IconButton(
                   onPressed: () =>
