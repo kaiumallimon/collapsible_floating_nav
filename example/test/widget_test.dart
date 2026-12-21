@@ -1,0 +1,12 @@
+
+import 'package:floating_bottom_navbar_example/main.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  testWidgets('example shows control panel and nav bar', (tester) async {
+    await tester.pumpWidget(const ExampleApp());
+    expect(find.text('Control panel'), findsOneWidget);
+    expect(find.text('Home'), findsWidgets);
+    expect(find.text('Messages'), findsOneWidget);
+  });
+}
