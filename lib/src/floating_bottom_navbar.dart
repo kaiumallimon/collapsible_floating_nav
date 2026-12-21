@@ -383,9 +383,10 @@ class FloatingBottomNavbar extends StatelessWidget {
 
     final showFade = s.showFadeGradient ?? true;
     final fadeExtent = (s.topPadding ?? 14) + (s.fadeHeight ?? 0);
-    // The fade sits above the pill, never behind it, so glass and
-    // translucent surfaces blur the real content underneath instead
-    // of an opaque gradient.
+    // MediTouch-style fade: a full-height gradient behind the bar,
+    // opaque at the bottom dissolving upward. In glass/translucent
+    // mode its alphas are scaled down so the blur still shows the
+    // real content underneath instead of an opaque gradient.
     return Stack(
       clipBehavior: Clip.none,
       children: [
@@ -393,9 +394,7 @@ class FloatingBottomNavbar extends StatelessWidget {
           left: 0,
           right: 0,
           top: 0,
-          height: surfaceMode == FloatingNavSurfaceMode.solid
-              ? fadeExtent + height
-              : fadeExtent,
+          height: fadeExtent + height + bottomPadding,
           child: IgnorePointer(
             child: AnimatedContainer(
               duration: dur(
@@ -409,7 +408,15 @@ class FloatingBottomNavbar extends StatelessWidget {
                   colors: [
                     for (final alpha
                         in s.fadeAlphas ?? const [1.0, 0.90, 0.50, 0.0])
-                      fadeColor.withValues(alpha: showFade ? alpha : 0),
+                      fadeColor.withValues(
+                        alpha: showFade
+                            ? alpha *
+                                (surfaceMode == FloatingNavSurfaceMode.solid ||
+                                        s.fadeAlphas != null
+                                    ? 1
+                                    : 0.35)
+                            : 0,
+                      ),
                   ],
                   stops: s.fadeStops ?? const [0.0, 0.45, 0.80, 1.0],
                 ),
