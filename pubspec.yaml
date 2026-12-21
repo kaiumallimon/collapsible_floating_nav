@@ -8,7 +8,7 @@ issue_tracker: https://github.com/kaiumallimon/floating_bottom_navbar/issues
 screenshots:
   - description: Light mode floating pill navigation bar
     path: screenshots/light.jpg
-  - description: Dark mode
+  - description: Dark mode floating pill navigation bar
     path: screenshots/dark.jpg
   - description: Glass surface with backdrop blur
     path: screenshots/glass.jpg
