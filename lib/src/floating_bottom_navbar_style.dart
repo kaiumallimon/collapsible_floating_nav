@@ -61,17 +61,26 @@ class FloatingBottomNavbarStyle {
     this.blurSigma,
     this.borderColor,
     this.borderWidth,
+    this.border,
     this.shadows,
     this.showFadeGradient,
     this.fadeColor,
     this.fadeStops,
     this.fadeAlphas,
+    this.fadeHeight,
+    this.fadeAnimationDuration,
+    this.fadeCurve,
     this.showIndicator,
     this.indicatorColor,
     this.indicatorBorderRadius,
     this.indicatorPadding,
     this.indicatorAnimationDuration,
     this.indicatorCurve,
+    this.indicatorBorderColor,
+    this.indicatorBorderWidth,
+    this.indicatorBorder,
+    this.indicatorGradient,
+    this.indicatorShadows,
     this.iconSize,
     this.selectedIconScale,
     this.unselectedIconScale,
@@ -87,6 +96,8 @@ class FloatingBottomNavbarStyle {
     this.badgeTextColor,
     this.badgeTextStyle,
     this.badgeMaxCount,
+    this.badgeBorderColor,
+    this.badgeBorderWidth,
     this.collapsedSize,
     this.collapsedIcon,
     this.collapsedIconSize,
@@ -101,6 +112,8 @@ class FloatingBottomNavbarStyle {
     this.backButtonBackgroundColor,
     this.backButtonIconColor,
     this.backButtonPosition,
+    this.backButtonBorderColor,
+    this.backButtonBorderWidth,
     this.enableHaptics,
   });
 
@@ -155,6 +168,10 @@ class FloatingBottomNavbarStyle {
   /// Pill border width, used when [borderColor] is set. Default 1.
   final double? borderWidth;
 
+  /// Full custom outer border for the pill, for example a [Border] with
+  /// different sides. Overrides [borderColor] and [borderWidth].
+  final BoxBorder? border;
+
   /// Pill shadow. Defaults to a soft shadow, stronger in dark mode.
   final List<BoxShadow>? shadows;
 
@@ -170,6 +187,16 @@ class FloatingBottomNavbarStyle {
   /// Fade gradient alphas, matching [fadeStops].
   /// Default [1, 0.90, 0.50, 0].
   final List<double>? fadeAlphas;
+
+  /// Extra height above the bar that the fade gradient extends into.
+  /// Defaults to [topPadding]. Larger values make a taller, softer fade.
+  final double? fadeHeight;
+
+  /// Fade on/off cross-fade duration. Default 300ms.
+  final Duration? fadeAnimationDuration;
+
+  /// Fade on/off cross-fade curve. Default [Curves.easeOut].
+  final Curve? fadeCurve;
 
   /// Whether to show the sliding indicator. Default true.
   final bool? showIndicator;
@@ -189,6 +216,24 @@ class FloatingBottomNavbarStyle {
 
   /// Indicator slide curve. Default Cubic(0.22, 1, 0.36, 1).
   final Curve? indicatorCurve;
+
+  /// Selected item (indicator) border color. No border by default.
+  final Color? indicatorBorderColor;
+
+  /// Selected item border width, used when [indicatorBorderColor] is
+  /// set. Default 1.
+  final double? indicatorBorderWidth;
+
+  /// Full custom border for the selected item indicator. Overrides
+  /// [indicatorBorderColor] and [indicatorBorderWidth].
+  final BoxBorder? indicatorBorder;
+
+  /// Gradient for the selected item indicator. Overrides
+  /// [indicatorColor] when set.
+  final Gradient? indicatorGradient;
+
+  /// Shadow for the selected item indicator. None by default.
+  final List<BoxShadow>? indicatorShadows;
 
   /// Item icon size. Default 21.
   final double? iconSize;
@@ -236,6 +281,13 @@ class FloatingBottomNavbarStyle {
   /// Badge counts above this show as `max+`. Default 99.
   final int? badgeMaxCount;
 
+  /// Badge border color. No border by default.
+  final Color? badgeBorderColor;
+
+  /// Badge border width, used when [badgeBorderColor] is set.
+  /// Default 1.
+  final double? badgeBorderWidth;
+
   /// Collapsed circle size. Default 64.
   final double? collapsedSize;
 
@@ -278,6 +330,13 @@ class FloatingBottomNavbarStyle {
   /// Back button side. Default [FloatingNavBackButtonPosition.leading].
   final FloatingNavBackButtonPosition? backButtonPosition;
 
+  /// Back button border color. No border by default.
+  final Color? backButtonBorderColor;
+
+  /// Back button border width, used when [backButtonBorderColor] is
+  /// set. Default 1.
+  final double? backButtonBorderWidth;
+
   /// Whether selection changes trigger light haptic feedback.
   /// Default false.
   final bool? enableHaptics;
@@ -302,11 +361,16 @@ class FloatingBottomNavbarStyle {
       blurSigma: blurSigma ?? other.blurSigma,
       borderColor: borderColor ?? other.borderColor,
       borderWidth: borderWidth ?? other.borderWidth,
+      border: border ?? other.border,
       shadows: shadows ?? other.shadows,
       showFadeGradient: showFadeGradient ?? other.showFadeGradient,
       fadeColor: fadeColor ?? other.fadeColor,
       fadeStops: fadeStops ?? other.fadeStops,
       fadeAlphas: fadeAlphas ?? other.fadeAlphas,
+      fadeHeight: fadeHeight ?? other.fadeHeight,
+      fadeAnimationDuration:
+          fadeAnimationDuration ?? other.fadeAnimationDuration,
+      fadeCurve: fadeCurve ?? other.fadeCurve,
       showIndicator: showIndicator ?? other.showIndicator,
       indicatorColor: indicatorColor ?? other.indicatorColor,
       indicatorBorderRadius:
@@ -315,6 +379,11 @@ class FloatingBottomNavbarStyle {
       indicatorAnimationDuration:
           indicatorAnimationDuration ?? other.indicatorAnimationDuration,
       indicatorCurve: indicatorCurve ?? other.indicatorCurve,
+      indicatorBorderColor: indicatorBorderColor ?? other.indicatorBorderColor,
+      indicatorBorderWidth: indicatorBorderWidth ?? other.indicatorBorderWidth,
+      indicatorBorder: indicatorBorder ?? other.indicatorBorder,
+      indicatorGradient: indicatorGradient ?? other.indicatorGradient,
+      indicatorShadows: indicatorShadows ?? other.indicatorShadows,
       iconSize: iconSize ?? other.iconSize,
       selectedIconScale: selectedIconScale ?? other.selectedIconScale,
       unselectedIconScale: unselectedIconScale ?? other.unselectedIconScale,
@@ -331,6 +400,8 @@ class FloatingBottomNavbarStyle {
       badgeTextColor: badgeTextColor ?? other.badgeTextColor,
       badgeTextStyle: badgeTextStyle ?? other.badgeTextStyle,
       badgeMaxCount: badgeMaxCount ?? other.badgeMaxCount,
+      badgeBorderColor: badgeBorderColor ?? other.badgeBorderColor,
+      badgeBorderWidth: badgeBorderWidth ?? other.badgeBorderWidth,
       collapsedSize: collapsedSize ?? other.collapsedSize,
       collapsedIcon: collapsedIcon ?? other.collapsedIcon,
       collapsedIconSize: collapsedIconSize ?? other.collapsedIconSize,
@@ -346,6 +417,10 @@ class FloatingBottomNavbarStyle {
           backButtonBackgroundColor ?? other.backButtonBackgroundColor,
       backButtonIconColor: backButtonIconColor ?? other.backButtonIconColor,
       backButtonPosition: backButtonPosition ?? other.backButtonPosition,
+      backButtonBorderColor:
+          backButtonBorderColor ?? other.backButtonBorderColor,
+      backButtonBorderWidth:
+          backButtonBorderWidth ?? other.backButtonBorderWidth,
       enableHaptics: enableHaptics ?? other.enableHaptics,
     );
   }

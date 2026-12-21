@@ -27,6 +27,9 @@ class _DemoPageState extends State<DemoPage> {
   bool _glass = false;
   bool _fade = true;
   bool _nested = false;
+  bool _outerBorder = false;
+  bool _selectedBorder = false;
+  double _fadeHeight = 0;
   FloatingNavLabelVisibility _labels = FloatingNavLabelVisibility.always;
   Color _accent = const Color(0xFF7C3AED);
 
@@ -86,7 +89,7 @@ class _DemoPageState extends State<DemoPage> {
 
     return Scaffold(
       extendBody: true,
-      appBar: AppBar(title: const Text('floating_bottom_navbar')),
+      appBar: AppBar(title: const Text('Floating Bottom Navbar Example')),
       body: NotificationListener<ScrollNotification>(
         onNotification: _controller.handleScrollNotification,
         child: ListView.builder(
@@ -133,6 +136,19 @@ class _DemoPageState extends State<DemoPage> {
                   : FloatingNavSurfaceMode.solid,
               labelVisibility: _labels,
               showFadeGradient: _fade,
+              fadeHeight: _fadeHeight,
+              borderColor: _outerBorder
+                  ? _accent.withValues(alpha: 0.45)
+                  : null,
+              borderWidth: 1.2,
+              indicatorBorderColor: _selectedBorder ? _accent : null,
+              indicatorBorderWidth: 1.2,
+              badgeBorderColor: _outerBorder ? Colors.white : null,
+              badgeBorderWidth: 1.5,
+              backButtonBorderColor: _outerBorder
+                  ? _accent.withValues(alpha: 0.45)
+                  : null,
+              backButtonBorderWidth: 1.2,
               enableHaptics: true,
             ),
           );
@@ -172,6 +188,34 @@ class _DemoPageState extends State<DemoPage> {
               subtitle: const Text('Off = content shows through fully'),
               value: _fade,
               onChanged: (v) => setState(() => _fade = v),
+            ),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: const Text('Outer border'),
+              subtitle: const Text('Pill, back button and badge border'),
+              value: _outerBorder,
+              onChanged: (v) => setState(() => _outerBorder = v),
+            ),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: const Text('Selected item border'),
+              value: _selectedBorder,
+              onChanged: (v) => setState(() => _selectedBorder = v),
+            ),
+            Row(
+              children: [
+                const Text('Fade height'),
+                Expanded(
+                  child: Slider(
+                    value: _fadeHeight,
+                    max: 80,
+                    divisions: 8,
+                    label: '${_fadeHeight.round()}',
+                    onChanged: (v) => setState(() => _fadeHeight = v),
+                  ),
+                ),
+                Text('${_fadeHeight.round()}'),
+              ],
             ),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,

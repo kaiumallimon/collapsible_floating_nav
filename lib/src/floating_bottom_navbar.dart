@@ -170,9 +170,13 @@ class FloatingBottomNavbar extends StatelessWidget {
       decoration: BoxDecoration(
         color: background,
         borderRadius: radius,
-        border: s.borderColor == null
-            ? null
-            : Border.all(color: s.borderColor!, width: s.borderWidth ?? 1),
+        border: s.border ??
+            (s.borderColor == null
+                ? null
+                : Border.all(
+                    color: s.borderColor!,
+                    width: s.borderWidth ?? 1,
+                  )),
       ),
       child: Stack(
         children: [
@@ -211,12 +215,23 @@ class FloatingBottomNavbar extends StatelessWidget {
                             padding: s.indicatorPadding ?? EdgeInsets.zero,
                             child: DecoratedBox(
                               decoration: BoxDecoration(
-                                color: s.indicatorColor ??
-                                    selectedColor.withValues(
-                                      alpha: isDark ? 0.22 : 0.12,
-                                    ),
+                                color: s.indicatorGradient == null
+                                    ? (s.indicatorColor ??
+                                        selectedColor.withValues(
+                                          alpha: isDark ? 0.22 : 0.12,
+                                        ))
+                                    : null,
+                                gradient: s.indicatorGradient,
                                 borderRadius: s.indicatorBorderRadius ??
                                     BorderRadius.circular(999),
+                                border: s.indicatorBorder ??
+                                    (s.indicatorBorderColor == null
+                                        ? null
+                                        : Border.all(
+                                            color: s.indicatorBorderColor!,
+                                            width: s.indicatorBorderWidth ?? 1,
+                                          )),
+                                boxShadow: s.indicatorShadows,
                               ),
                             ),
                           ),
@@ -350,8 +365,10 @@ class FloatingBottomNavbar extends StatelessWidget {
 
     final showFade = s.showFadeGradient ?? true;
     return AnimatedContainer(
-      duration: dur(const Duration(milliseconds: 300)),
-      curve: Curves.easeOut,
+      duration: dur(
+        s.fadeAnimationDuration ?? const Duration(milliseconds: 300),
+      ),
+      curve: s.fadeCurve ?? Curves.easeOut,
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.bottomCenter,
@@ -365,7 +382,7 @@ class FloatingBottomNavbar extends StatelessWidget {
       ),
       padding: EdgeInsets.fromLTRB(
         margin,
-        s.topPadding ?? 14,
+        (s.topPadding ?? 14) + (s.fadeHeight ?? 0),
         margin,
         bottomPadding,
       ),
@@ -462,7 +479,16 @@ class _CircularBackButton extends StatelessWidget {
     final size = style.backButtonSize ?? 60;
     return RepaintBoundary(
       child: DecoratedBox(
-        decoration: BoxDecoration(shape: BoxShape.circle, boxShadow: shadows),
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          boxShadow: shadows,
+          border: style.backButtonBorderColor == null
+              ? null
+              : Border.all(
+                  color: style.backButtonBorderColor!,
+                  width: style.backButtonBorderWidth ?? 1,
+                ),
+        ),
         child: ClipOval(
           child: Material(
             color: background,
@@ -650,7 +676,16 @@ class _Badge extends StatelessWidget {
       return Container(
         width: 8,
         height: 8,
-        decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+        decoration: BoxDecoration(
+          color: color,
+          shape: BoxShape.circle,
+          border: style.badgeBorderColor == null
+              ? null
+              : Border.all(
+                  color: style.badgeBorderColor!,
+                  width: style.badgeBorderWidth ?? 1,
+                ),
+        ),
       );
     }
     return Container(
@@ -659,6 +694,12 @@ class _Badge extends StatelessWidget {
       decoration: BoxDecoration(
         color: color,
         borderRadius: BorderRadius.circular(999),
+        border: style.badgeBorderColor == null
+            ? null
+            : Border.all(
+                color: style.badgeBorderColor!,
+                width: style.badgeBorderWidth ?? 1,
+              ),
       ),
       alignment: Alignment.center,
       child: Text(
