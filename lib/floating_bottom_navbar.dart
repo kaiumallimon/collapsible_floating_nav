@@ -5,5 +5,6 @@ library;
 
 export 'src/floating_bottom_nav_item.dart';
 export 'src/floating_bottom_navbar.dart';
+export 'src/floating_bottom_navbar_controller.dart';
 export 'src/floating_bottom_navbar_style.dart';
 export 'src/floating_bottom_navbar_theme.dart';

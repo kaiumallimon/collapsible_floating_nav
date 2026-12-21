@@ -1,0 +1,53 @@
+import 'package:floating_bottom_navbar/floating_bottom_navbar.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+ScrollMetrics _metrics({required double pixels, required double max}) {
+  return FixedScrollMetrics(
+    minScrollExtent: 0,
+    maxScrollExtent: max,
+    pixels: pixels,
+    viewportDimension: 600,
+    axisDirection: AxisDirection.down,
+    devicePixelRatio: 1,
+  );
+}
+
+void main() {
+  test('collapses scrolling down, expands scrolling up', () {
+    final c = FloatingBottomNavbarController();
+    c.handleScrollMetrics(_metrics(pixels: 0, max: 1000));
+    c.handleScrollMetrics(_metrics(pixels: 100, max: 1000));
+    expect(c.collapsed.value, isTrue);
+    c.handleScrollMetrics(_metrics(pixels: 80, max: 1000));
+    expect(c.collapsed.value, isFalse);
+    c.dispose();
+  });
+
+  test('short pages never collapse', () {
+    final c = FloatingBottomNavbarController();
+    c.handleScrollMetrics(_metrics(pixels: 0, max: 50));
+    c.handleScrollMetrics(_metrics(pixels: 100, max: 50));
+    expect(c.collapsed.value, isFalse);
+    c.dispose();
+  });
+
+  test('always expands near the top', () {
+    final c = FloatingBottomNavbarController(initiallyCollapsed: true);
+    c.handleScrollMetrics(_metrics(pixels: 10, max: 1000));
+    expect(c.collapsed.value, isFalse);
+    c.dispose();
+  });
+
+  test('manual collapse, expand, toggle, reset', () {
+    final c = FloatingBottomNavbarController();
+    c.collapse();
+    expect(c.collapsed.value, isTrue);
+    c.toggle();
+    expect(c.collapsed.value, isFalse);
+    c.collapse();
+    c.reset();
+    expect(c.collapsed.value, isFalse);
+    c.dispose();
+  });
+}

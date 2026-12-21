@@ -136,21 +136,19 @@ class FloatingBottomNavbar extends StatelessWidget {
     final radius = s.borderRadius ?? BorderRadius.circular(999);
     final selectedColor = s.selectedColor ?? colors.primary;
     final unselectedColor = s.unselectedColor ?? colors.onSurfaceVariant;
-    final baseBackground =
-        s.backgroundColor ??
+    final baseBackground = s.backgroundColor ??
         (isDark ? colors.surfaceContainerLow : Colors.white);
     final surfaceMode = s.surfaceMode ?? FloatingNavSurfaceMode.solid;
     final background = switch (surfaceMode) {
       FloatingNavSurfaceMode.solid => baseBackground,
       FloatingNavSurfaceMode.glass => baseBackground.withValues(
-        alpha: s.backgroundOpacity ?? 0.72,
-      ),
+          alpha: s.backgroundOpacity ?? 0.72,
+        ),
       FloatingNavSurfaceMode.translucent => baseBackground.withValues(
-        alpha: s.backgroundOpacity ?? 0.92,
-      ),
+          alpha: s.backgroundOpacity ?? 0.92,
+        ),
     };
-    final shadows =
-        s.shadows ??
+    final shadows = s.shadows ??
         [
           BoxShadow(
             color: Colors.black.withValues(alpha: isDark ? 0.34 : 0.08),
@@ -167,8 +165,7 @@ class FloatingBottomNavbar extends StatelessWidget {
 
     Widget pillContent = Container(
       height: height,
-      padding:
-          s.innerPadding ??
+      padding: s.innerPadding ??
           const EdgeInsets.symmetric(horizontal: 6, vertical: 5),
       decoration: BoxDecoration(
         color: background,
@@ -189,8 +186,7 @@ class FloatingBottomNavbar extends StatelessWidget {
                 builder: (context, constraints) {
                   final itemWidth = constraints.maxWidth / items.length;
                   final activeIdx = selectedIndex;
-                  final hasSelection =
-                      activeIdx != null &&
+                  final hasSelection = activeIdx != null &&
                       activeIdx >= 0 &&
                       activeIdx < items.length;
                   final isRtl = Directionality.of(context) == TextDirection.rtl;
@@ -205,8 +201,7 @@ class FloatingBottomNavbar extends StatelessWidget {
                             s.indicatorAnimationDuration ??
                                 const Duration(milliseconds: 300),
                           ),
-                          curve:
-                              s.indicatorCurve ??
+                          curve: s.indicatorCurve ??
                               const Cubic(0.22, 1.0, 0.36, 1.0),
                           left: indicatorSlot * itemWidth,
                           top: 0,
@@ -216,13 +211,11 @@ class FloatingBottomNavbar extends StatelessWidget {
                             padding: s.indicatorPadding ?? EdgeInsets.zero,
                             child: DecoratedBox(
                               decoration: BoxDecoration(
-                                color:
-                                    s.indicatorColor ??
+                                color: s.indicatorColor ??
                                     selectedColor.withValues(
                                       alpha: isDark ? 0.22 : 0.12,
                                     ),
-                                borderRadius:
-                                    s.indicatorBorderRadius ??
+                                borderRadius: s.indicatorBorderRadius ??
                                     BorderRadius.circular(999),
                               ),
                             ),
@@ -278,8 +271,7 @@ class FloatingBottomNavbar extends StatelessWidget {
                     behavior: HitTestBehavior.opaque,
                     onTap: onExpand,
                     child: Center(
-                      child:
-                          collapsedBuilder?.call(context) ??
+                      child: collapsedBuilder?.call(context) ??
                           _collapsedContent(s, selectedColor),
                     ),
                   ),
@@ -308,21 +300,18 @@ class FloatingBottomNavbar extends StatelessWidget {
         ? const SizedBox.shrink()
         : Padding(
             padding: EdgeInsetsDirectional.only(
-              end:
-                  (s.backButtonPosition ??
+              end: (s.backButtonPosition ??
                           FloatingNavBackButtonPosition.leading) ==
                       FloatingNavBackButtonPosition.leading
                   ? (s.backButtonGap ?? 10)
                   : 0,
-              start:
-                  (s.backButtonPosition ??
+              start: (s.backButtonPosition ??
                           FloatingNavBackButtonPosition.leading) ==
                       FloatingNavBackButtonPosition.trailing
                   ? (s.backButtonGap ?? 10)
                   : 0,
             ),
-            child:
-                backButtonBuilder?.call(context, onBack!) ??
+            child: backButtonBuilder?.call(context, onBack!) ??
                 _CircularBackButton(
                   style: s,
                   background: s.backButtonBackgroundColor ?? background,
@@ -340,7 +329,7 @@ class FloatingBottomNavbar extends StatelessWidget {
 
     final backAtStart =
         (s.backButtonPosition ?? FloatingNavBackButtonPosition.leading) ==
-        FloatingNavBackButtonPosition.leading;
+            FloatingNavBackButtonPosition.leading;
 
     return Container(
       decoration: (s.showFadeGradient ?? true)
@@ -492,11 +481,10 @@ class _NavPillItem extends StatelessWidget {
     final s = style;
     final foreground = item.enabled
         ? (isSelected
-              ? (item.selectedColor ?? selectedColor)
-              : (item.unselectedColor ?? unselectedColor))
+            ? (item.selectedColor ?? selectedColor)
+            : (item.unselectedColor ?? unselectedColor))
         : unselectedColor.withValues(alpha: 0.4);
-    final baseStyle =
-        Theme.of(context).textTheme.labelSmall ??
+    final baseStyle = Theme.of(context).textTheme.labelSmall ??
         const TextStyle(fontSize: 10.5);
     final labelVisibility =
         s.labelVisibility ?? FloatingNavLabelVisibility.always;
@@ -509,25 +497,22 @@ class _NavPillItem extends StatelessWidget {
     final badgeText = (item.badgeText != null && item.badgeText!.isNotEmpty)
         ? item.badgeText
         : item.badgeCount > 0
-        ? (item.badgeCount > (s.badgeMaxCount ?? 99)
-              ? '${s.badgeMaxCount ?? 99}+'
-              : '${item.badgeCount}')
-        : null;
+            ? (item.badgeCount > (s.badgeMaxCount ?? 99)
+                ? '${s.badgeMaxCount ?? 99}+'
+                : '${item.badgeCount}')
+            : null;
     final showBadge = badgeText != null || item.showBadgeDot;
 
-    final customChild = isSelected
-        ? (item.selectedChild ?? item.child)
-        : item.child;
-    final iconWidget =
-        customChild ??
+    final customChild =
+        isSelected ? (item.selectedChild ?? item.child) : item.child;
+    final iconWidget = customChild ??
         Icon(
           isSelected ? (item.selectedIcon ?? item.icon) : item.icon,
           size: s.iconSize ?? 21,
           color: foreground,
         );
 
-    Widget content =
-        itemBuilder?.call(context, item, isSelected) ??
+    Widget content = itemBuilder?.call(context, item, isSelected) ??
         SizedBox.expand(
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: s.itemPadding ?? 4),
@@ -541,7 +526,7 @@ class _NavPillItem extends StatelessWidget {
                   duration: reduceMotion
                       ? Duration.zero
                       : (s.iconScaleDuration ??
-                            const Duration(milliseconds: 240)),
+                          const Duration(milliseconds: 240)),
                   curve: Curves.easeOutCubic,
                   child: Stack(
                     clipBehavior: Clip.none,
@@ -551,8 +536,7 @@ class _NavPillItem extends StatelessWidget {
                         Positioned(
                           right: -8,
                           top: -5,
-                          child:
-                              badgeBuilder?.call(context, item) ??
+                          child: badgeBuilder?.call(context, item) ??
                               _Badge(
                                 text: item.showBadgeDot && badgeText == null
                                     ? null
@@ -570,18 +554,16 @@ class _NavPillItem extends StatelessWidget {
                     duration: reduceMotion
                         ? Duration.zero
                         : (s.itemAnimationDuration ??
-                              const Duration(milliseconds: 220)),
+                            const Duration(milliseconds: 220)),
                     curve: s.itemAnimationCurve ?? Curves.easeOutCubic,
-                    style:
-                        (isSelected
+                    style: (isSelected
                             ? (s.selectedLabelStyle ?? s.labelStyle)
                             : s.labelStyle) ??
                         baseStyle.copyWith(
                           fontSize: 10.5,
                           height: 1.1,
-                          fontWeight: isSelected
-                              ? FontWeight.w600
-                              : FontWeight.w500,
+                          fontWeight:
+                              isSelected ? FontWeight.w600 : FontWeight.w500,
                           color: foreground,
                         ),
                     child: Text(
@@ -600,8 +582,7 @@ class _NavPillItem extends StatelessWidget {
       content = Tooltip(message: item.tooltip!, child: content);
     }
 
-    final semanticLabel =
-        item.semanticLabel ??
+    final semanticLabel = item.semanticLabel ??
         (item.badgeCount > 0
             ? '${item.label}, ${item.badgeCount} unread'
             : item.label);
@@ -646,8 +627,7 @@ class _Badge extends StatelessWidget {
       alignment: Alignment.center,
       child: Text(
         text!,
-        style:
-            style.badgeTextStyle ??
+        style: style.badgeTextStyle ??
             TextStyle(
               fontSize: 9,
               fontWeight: FontWeight.w700,

@@ -1,0 +1,112 @@
+import 'package:flutter/widgets.dart';
+
+/// Drives the scroll-collapse behavior of `FloatingBottomNavbar`.
+///
+/// Wire [handleScrollNotification] into a [NotificationListener] around
+/// your scrollable body, and listen to [collapsed] to rebuild the bar:
+///
+/// ```dart
+/// final controller = FloatingBottomNavbarController();
+///
+/// Scaffold(
+///   extendBody: true,
+///   body: NotificationListener<ScrollNotification>(
+///     onNotification: controller.handleScrollNotification,
+///     child: pages[_index],
+///   ),
+///   bottomNavigationBar: ValueListenableBuilder<bool>(
+///     valueListenable: controller.collapsed,
+///     builder: (_, collapsed, _) => FloatingBottomNavbar(
+///       collapsed: collapsed,
+///       onExpand: controller.expand,
+///       // ...
+///     ),
+///   ),
+/// )
+/// ```
+///
+/// Scrolling down shrinks the bar to a circular button, scrolling up
+/// restores it. Short pages that only bounce never collapse the bar.
+class FloatingBottomNavbarController {
+  /// Creates a controller with configurable scroll thresholds.
+  FloatingBottomNavbarController({
+    this.minScrollableExtent = 120,
+    this.collapseAfterPixels = 80,
+    this.scrollDeltaThreshold = 6,
+    this.expandNearTopPixels = 24,
+    bool initiallyCollapsed = false,
+  }) : _collapsed = ValueNotifier<bool>(initiallyCollapsed);
+
+  /// Minimum scrollable extent for collapse to engage.
+  ///
+  /// Pages that can scroll less than this only bounce, so the bar
+  /// never shrinks on them. Default 120.
+  final double minScrollableExtent;
+
+  /// The bar only collapses after scrolling past this offset.
+  /// Default 80.
+  final double collapseAfterPixels;
+
+  /// Minimum scroll delta in one update to count as a direction.
+  /// Default 6.
+  final double scrollDeltaThreshold;
+
+  /// At or below this offset the bar always expands. Default 24.
+  final double expandNearTopPixels;
+
+  final ValueNotifier<bool> _collapsed;
+  double _lastPixels = 0;
+
+  /// Whether the bar is currently collapsed.
+  ValueNotifier<bool> get collapsed => _collapsed;
+
+  /// Collapses the bar.
+  void collapse() => _collapsed.value = true;
+
+  /// Expands the bar.
+  void expand() => _collapsed.value = false;
+
+  /// Toggles the collapsed state.
+  void toggle() => _collapsed.value = !_collapsed.value;
+
+  /// Handles a scroll notification. Returns false so notifications
+  /// keep bubbling to other listeners.
+  bool handleScrollNotification(ScrollNotification notification) {
+    if (notification is ScrollUpdateNotification &&
+        notification.metrics.axis == Axis.vertical) {
+      handleScrollMetrics(notification.metrics);
+    }
+    return false;
+  }
+
+  /// Applies the collapse rules to raw scroll metrics.
+  ///
+  /// Useful when integrating with a [ScrollController] listener
+  /// instead of notifications.
+  void handleScrollMetrics(ScrollMetrics metrics) {
+    final pixels = metrics.pixels;
+    final delta = pixels - _lastPixels;
+    _lastPixels = pixels;
+    final scrollable = metrics.maxScrollExtent > minScrollableExtent;
+    if (!scrollable || pixels <= expandNearTopPixels) {
+      expand();
+    } else if (delta > scrollDeltaThreshold &&
+        pixels > collapseAfterPixels &&
+        !_collapsed.value) {
+      collapse();
+    } else if (delta < -scrollDeltaThreshold && _collapsed.value) {
+      expand();
+    }
+  }
+
+  /// Resets scroll tracking, for example when switching tabs.
+  ///
+  /// Optionally also expands the bar.
+  void reset({bool expandBar = true}) {
+    _lastPixels = 0;
+    if (expandBar) expand();
+  }
+
+  /// Disposes the underlying notifier.
+  void dispose() => _collapsed.dispose();
+}
