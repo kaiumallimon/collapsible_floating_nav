@@ -372,7 +372,9 @@ class CollapsibleFloatingNav extends StatelessWidget {
             ),
             child: Semantics(
               button: true,
-              label: MaterialLocalizations.of(context).backButtonTooltip,
+              label: collapsedWithBack
+                  ? (s.expandSemanticLabel ?? 'Expand navigation bar')
+                  : MaterialLocalizations.of(context).backButtonTooltip,
               child: backButtonBuilder?.call(context, handleBackTap) ??
                   _CircularBackButton(
                     style: s,
@@ -737,9 +739,11 @@ class _NavPillItem extends StatelessWidget {
     }
 
     final semanticLabel = item.semanticLabel ??
-        (item.badgeCount > 0
-            ? '${item.label}, ${item.badgeCount} ${s.unreadSemanticLabel ?? 'unread'}'
-            : item.label);
+        ((item.badgeText?.isNotEmpty ?? false)
+            ? '${item.label}, ${item.badgeText}'
+            : item.badgeCount > 0
+                ? '${item.label}, ${item.badgeCount} ${s.unreadSemanticLabel ?? 'unread'}'
+                : item.label);
 
     return Semantics(
       button: true,
