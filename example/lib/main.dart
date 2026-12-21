@@ -67,6 +67,7 @@ class _DemoPageState extends State<DemoPage> {
   int _index = 0;
   int _badge = 3;
   bool _glass = false;
+  bool _fade = true;
   bool _nested = false;
   FloatingNavLabelVisibility _labels = FloatingNavLabelVisibility.always;
   Color _accent = const Color(0xFF7C3AED);
@@ -170,6 +171,7 @@ class _DemoPageState extends State<DemoPage> {
                   ? FloatingNavSurfaceMode.glass
                   : FloatingNavSurfaceMode.solid,
               labelVisibility: _labels,
+              showFadeGradient: _fade,
               enableHaptics: true,
             ),
           );
@@ -202,6 +204,13 @@ class _DemoPageState extends State<DemoPage> {
               subtitle: const Text('Off = solid, best performance'),
               value: _glass,
               onChanged: (v) => setState(() => _glass = v),
+            ),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: const Text('Fade gradient behind bar'),
+              subtitle: const Text('Off = content shows through fully'),
+              value: _fade,
+              onChanged: (v) => setState(() => _fade = v),
             ),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,

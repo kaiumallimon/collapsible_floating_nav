@@ -331,21 +331,21 @@ class FloatingBottomNavbar extends StatelessWidget {
         (s.backButtonPosition ?? FloatingNavBackButtonPosition.leading) ==
             FloatingNavBackButtonPosition.leading;
 
-    return Container(
-      decoration: (s.showFadeGradient ?? true)
-          ? BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.bottomCenter,
-                end: Alignment.topCenter,
-                colors: [
-                  for (final alpha
-                      in s.fadeAlphas ?? const [1.0, 0.90, 0.50, 0.0])
-                    fadeColor.withValues(alpha: alpha),
-                ],
-                stops: s.fadeStops ?? const [0.0, 0.45, 0.80, 1.0],
-              ),
-            )
-          : null,
+    final showFade = s.showFadeGradient ?? true;
+    return AnimatedContainer(
+      duration: dur(const Duration(milliseconds: 300)),
+      curve: Curves.easeOut,
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.bottomCenter,
+          end: Alignment.topCenter,
+          colors: [
+            for (final alpha in s.fadeAlphas ?? const [1.0, 0.90, 0.50, 0.0])
+              fadeColor.withValues(alpha: showFade ? alpha : 0),
+          ],
+          stops: s.fadeStops ?? const [0.0, 0.45, 0.80, 1.0],
+        ),
+      ),
       padding: EdgeInsets.fromLTRB(
         margin,
         s.topPadding ?? 14,
