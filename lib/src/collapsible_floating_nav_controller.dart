@@ -36,8 +36,8 @@ class CollapsibleFloatingNavController {
     this.expandNearTopPixels = 24,
     bool initiallyCollapsed = false,
     bool enabled = true,
-  })  : _collapsed = ValueNotifier<bool>(initiallyCollapsed && enabled),
-        _enabled = enabled;
+  }) : _collapsed = ValueNotifier<bool>(initiallyCollapsed && enabled),
+       _enabled = enabled;
 
   /// Minimum scrollable extent for collapse to engage.
   ///

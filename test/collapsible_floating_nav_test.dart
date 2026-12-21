@@ -1,5 +1,5 @@
 import 'package:collapsible_floating_nav/collapsible_floating_nav.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Widget _app(Widget bar) {
@@ -19,7 +19,10 @@ const _items = [
     label: 'Home',
   ),
   CollapsibleFloatingNavItem(
-      icon: Icons.search, label: 'Search', badgeCount: 120),
+    icon: Icons.search,
+    label: 'Search',
+    badgeCount: 120,
+  ),
   CollapsibleFloatingNavItem(icon: Icons.person_outline, label: 'Profile'),
 ];
 
@@ -89,8 +92,9 @@ void main() {
     expect(backed, isTrue);
   });
 
-  testWidgets('bar hugs the bottom, does not expand to fill height',
-      (tester) async {
+  testWidgets('bar hugs the bottom, does not expand to fill height', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       _app(
         CollapsibleFloatingNav(
@@ -108,13 +112,13 @@ void main() {
 
   testWidgets('toggling back button does not overflow', (tester) async {
     Widget bar(bool nested) => _app(
-          CollapsibleFloatingNav(
-            items: _items,
-            selectedIndex: nested ? null : 0,
-            onBack: nested ? () {} : null,
-            onDestinationSelected: (_) {},
-          ),
-        );
+      CollapsibleFloatingNav(
+        items: _items,
+        selectedIndex: nested ? null : 0,
+        onBack: nested ? () {} : null,
+        onDestinationSelected: (_) {},
+      ),
+    );
     await tester.pumpWidget(bar(false));
     await tester.pumpWidget(bar(true));
     await tester.pump(const Duration(milliseconds: 100));
@@ -126,8 +130,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('nested collapsed shows only back, tap expands first',
-      (tester) async {
+  testWidgets('nested collapsed shows only back, tap expands first', (
+    tester,
+  ) async {
     var backed = false;
     var expanded = false;
     await tester.pumpWidget(

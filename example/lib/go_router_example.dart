@@ -1,6 +1,6 @@
 import 'package:collapsible_floating_nav/collapsible_floating_nav.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import 'theme.dart';

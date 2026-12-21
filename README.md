@@ -3,8 +3,8 @@
 A floating pill bottom navigation bar for Flutter with a sliding selection
 indicator, badges, a detached back-button mode for nested routes, and
 scroll-collapse to a single circular button. Solid surface by default for
-smooth performance on low-end Android, optional frosted-glass blur, zero
-third-party dependencies.
+smooth performance on low-end Android, optional frosted-glass blur.
+Built on the standalone `material_ui` package.
 
 **Light**
 
@@ -54,6 +54,11 @@ third-party dependencies.
 dependencies:
   collapsible_floating_nav: ^0.1.0
 ```
+
+Requires Flutter 3.47 or later and Dart 3.13 or later. This package
+uses the standalone `package:material_ui` instead of the deprecated
+in-framework `package:flutter/material.dart`, so your app should use
+`material_ui`'s `MaterialApp` and `ThemeData` too.
 
 ## Quick start
 

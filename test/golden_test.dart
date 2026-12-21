@@ -1,5 +1,5 @@
 import 'package:collapsible_floating_nav/collapsible_floating_nav.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _items = [
@@ -43,9 +43,8 @@ Widget _scene({
       body: ListView.builder(
         padding: const EdgeInsets.all(16),
         itemCount: 12,
-        itemBuilder: (context, i) => Card(
-          child: ListTile(title: Text('Item $i')),
-        ),
+        itemBuilder: (context, i) =>
+            Card(child: ListTile(title: Text('Item $i'))),
       ),
       bottomNavigationBar: CollapsibleFloatingNav(
         items: nested ? _items.sublist(1) : _items,
@@ -54,10 +53,9 @@ Widget _scene({
         onExpand: () {},
         onBack: nested ? () {} : null,
         onDestinationSelected: (_) {},
-        style: style ??
-            const CollapsibleFloatingNavStyle(
-              selectedColor: Color(0xFF7C3AED),
-            ),
+        style:
+            style ??
+            const CollapsibleFloatingNavStyle(selectedColor: Color(0xFF7C3AED)),
       ),
     ),
   );
@@ -100,10 +98,7 @@ void main() {
   });
 
   testWidgets('golden nested back', (tester) async {
-    await pumpScene(
-      tester,
-      _scene(brightness: Brightness.light, nested: true),
-    );
+    await pumpScene(tester, _scene(brightness: Brightness.light, nested: true));
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/nested.png'),

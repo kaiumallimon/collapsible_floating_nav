@@ -1,7 +1,4 @@
-// Kept for compatibility with Flutter >= 3.27; newer Flutter
-// deprecates this import in favor of material_ui.
-// ignore: deprecated_member_use
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// How the navigation bar surface is rendered.
 enum CollapsibleFloatingNavSurfaceMode {

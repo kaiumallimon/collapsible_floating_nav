@@ -23,5 +23,6 @@ Initial release.
   and back button.
 - `CollapsibleFloatingNavTheme` theme extension.
 - RTL and reduced-motion support.
-- Zero third-party dependencies. Example app with a live control panel
+- Built on the standalone `material_ui` package. Requires Flutter
+  3.47+ and Dart 3.13+. Example app with a live control panel
   plus a separate go_router example.

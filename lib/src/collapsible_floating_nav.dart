@@ -1,9 +1,6 @@
 import 'dart:ui' as ui;
 
-// Kept for compatibility with Flutter >= 3.27; newer Flutter
-// deprecates this import in favor of material_ui.
-// ignore: deprecated_member_use
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import 'collapsible_floating_nav_item.dart';
@@ -76,11 +73,8 @@ class CollapsibleFloatingNav extends StatelessWidget {
     this.badgeBuilder,
     this.collapsedBuilder,
     this.backButtonBuilder,
-  })  : assert(items.length > 0, 'items must not be empty.'),
-        assert(
-          items.length <= 5,
-          'items must contain at most 5 destinations.',
-        );
+  }) : assert(items.length > 0, 'items must not be empty.'),
+       assert(items.length <= 5, 'items must contain at most 5 destinations.');
 
   /// The destinations shown in the bar.
   final List<CollapsibleFloatingNavItem> items;
@@ -143,21 +137,21 @@ class CollapsibleFloatingNav extends StatelessWidget {
     final radius = s.borderRadius ?? BorderRadius.circular(999);
     final selectedColor = s.selectedColor ?? colors.primary;
     final unselectedColor = s.unselectedColor ?? colors.onSurfaceVariant;
-    final baseBackground = s.backgroundColor ??
+    final baseBackground =
+        s.backgroundColor ??
         (isDark ? colors.surfaceContainerLow : Colors.white);
     final surfaceMode =
         s.surfaceMode ?? CollapsibleFloatingNavSurfaceMode.solid;
     final background = switch (surfaceMode) {
       CollapsibleFloatingNavSurfaceMode.solid => baseBackground,
       CollapsibleFloatingNavSurfaceMode.glass => baseBackground.withValues(
-          alpha: s.backgroundOpacity ?? 0.55,
-        ),
+        alpha: s.backgroundOpacity ?? 0.55,
+      ),
       CollapsibleFloatingNavSurfaceMode.translucent =>
-        baseBackground.withValues(
-          alpha: s.backgroundOpacity ?? 0.92,
-        ),
+        baseBackground.withValues(alpha: s.backgroundOpacity ?? 0.92),
     };
-    final shadows = s.shadows ??
+    final shadows =
+        s.shadows ??
         [
           BoxShadow(
             color: Colors.black.withValues(alpha: isDark ? 0.34 : 0.08),
@@ -174,17 +168,20 @@ class CollapsibleFloatingNav extends StatelessWidget {
 
     Widget pillContent = Container(
       height: height,
-      padding: s.innerPadding ??
+      padding:
+          s.innerPadding ??
           const EdgeInsets.symmetric(horizontal: 6, vertical: 5),
       decoration: BoxDecoration(
         color: background,
         borderRadius: radius,
-        border: s.border ??
+        border:
+            s.border ??
             (s.borderColor == null
                 ? null
                 : Border.all(
                     color: s.borderColor!.withValues(
-                      alpha: s.borderColor!.a *
+                      alpha:
+                          s.borderColor!.a *
                           (s.borderOpacity ?? 1).clamp(0.0, 1.0),
                     ),
                     width: s.borderWidth ?? 1,
@@ -202,7 +199,8 @@ class CollapsibleFloatingNav extends StatelessWidget {
                 builder: (context, constraints) {
                   final itemWidth = constraints.maxWidth / items.length;
                   final activeIdx = selectedIndex;
-                  final hasSelection = activeIdx != null &&
+                  final hasSelection =
+                      activeIdx != null &&
                       activeIdx >= 0 &&
                       activeIdx < items.length;
                   final isRtl = Directionality.of(context) == TextDirection.rtl;
@@ -217,7 +215,8 @@ class CollapsibleFloatingNav extends StatelessWidget {
                             s.indicatorAnimationDuration ??
                                 const Duration(milliseconds: 300),
                           ),
-                          curve: s.indicatorCurve ??
+                          curve:
+                              s.indicatorCurve ??
                               const Cubic(0.22, 1.0, 0.36, 1.0),
                           left: indicatorSlot * itemWidth,
                           top: 0,
@@ -229,24 +228,29 @@ class CollapsibleFloatingNav extends StatelessWidget {
                               decoration: BoxDecoration(
                                 color: s.indicatorGradient == null
                                     ? (s.indicatorColor ??
-                                        selectedColor.withValues(
-                                          alpha: isDark ? 0.22 : 0.12,
-                                        ))
+                                          selectedColor.withValues(
+                                            alpha: isDark ? 0.22 : 0.12,
+                                          ))
                                     : null,
                                 gradient: s.indicatorGradient,
-                                borderRadius: s.indicatorBorderRadius ??
+                                borderRadius:
+                                    s.indicatorBorderRadius ??
                                     BorderRadius.circular(999),
-                                border: s.indicatorBorder ??
+                                border:
+                                    s.indicatorBorder ??
                                     (s.indicatorBorderColor == null
                                         ? null
                                         : Border.all(
                                             color: s.indicatorBorderColor!
                                                 .withValues(
-                                              alpha: s.indicatorBorderColor!.a *
-                                                  (s.indicatorBorderOpacity ??
-                                                          1)
-                                                      .clamp(0.0, 1.0),
-                                            ),
+                                                  alpha:
+                                                      s
+                                                          .indicatorBorderColor!
+                                                          .a *
+                                                      (s.indicatorBorderOpacity ??
+                                                              1)
+                                                          .clamp(0.0, 1.0),
+                                                ),
                                             width: s.indicatorBorderWidth ?? 1,
                                           )),
                                 boxShadow: s.indicatorShadows,
@@ -311,7 +315,8 @@ class CollapsibleFloatingNav extends StatelessWidget {
                             onExpand!();
                           },
                     child: Center(
-                      child: collapsedBuilder?.call(context) ??
+                      child:
+                          collapsedBuilder?.call(context) ??
                           _collapsedContent(s, selectedColor),
                     ),
                   ),
@@ -359,12 +364,14 @@ class CollapsibleFloatingNav extends StatelessWidget {
             ),
             curve: s.collapseCurve ?? Curves.easeOutCubic,
             padding: EdgeInsetsDirectional.only(
-              end: (s.backButtonPosition ??
+              end:
+                  (s.backButtonPosition ??
                           CollapsibleFloatingNavBackButtonPosition.leading) ==
                       CollapsibleFloatingNavBackButtonPosition.leading
                   ? (collapsedWithBack ? 0 : (s.backButtonGap ?? 10))
                   : 0,
-              start: (s.backButtonPosition ??
+              start:
+                  (s.backButtonPosition ??
                           CollapsibleFloatingNavBackButtonPosition.leading) ==
                       CollapsibleFloatingNavBackButtonPosition.trailing
                   ? (collapsedWithBack ? 0 : (s.backButtonGap ?? 10))
@@ -375,7 +382,8 @@ class CollapsibleFloatingNav extends StatelessWidget {
               label: collapsedWithBack
                   ? (s.expandSemanticLabel ?? 'Expand navigation bar')
                   : MaterialLocalizations.of(context).backButtonTooltip,
-              child: backButtonBuilder?.call(context, handleBackTap) ??
+              child:
+                  backButtonBuilder?.call(context, handleBackTap) ??
                   _CircularBackButton(
                     style: s,
                     background: s.backButtonBackgroundColor ?? background,
@@ -392,7 +400,8 @@ class CollapsibleFloatingNav extends StatelessWidget {
       child: backButton,
     );
 
-    final backAtStart = (s.backButtonPosition ??
+    final backAtStart =
+        (s.backButtonPosition ??
             CollapsibleFloatingNavBackButtonPosition.leading) ==
         CollapsibleFloatingNavBackButtonPosition.leading;
 
@@ -426,12 +435,12 @@ class CollapsibleFloatingNav extends StatelessWidget {
                       fadeColor.withValues(
                         alpha: showFade
                             ? alpha *
-                                (surfaceMode ==
-                                            CollapsibleFloatingNavSurfaceMode
-                                                .solid ||
-                                        s.fadeAlphas != null
-                                    ? 1
-                                    : 0.35)
+                                  (surfaceMode ==
+                                              CollapsibleFloatingNavSurfaceMode
+                                                  .solid ||
+                                          s.fadeAlphas != null
+                                      ? 1
+                                      : 0.35)
                             : 0,
                       ),
                   ],
@@ -465,8 +474,8 @@ class CollapsibleFloatingNav extends StatelessWidget {
                 width: collapsedWithBack
                     ? 0
                     : collapsed
-                        ? (s.collapsedSize ?? 64)
-                        : expandedWidth,
+                    ? (s.collapsedSize ?? 64)
+                    : expandedWidth,
                 // Clamp during the back-button toggle animation, when the
                 // pill width is still animating down but the back button
                 // already takes its space, otherwise the row overflows.
@@ -497,10 +506,10 @@ class CollapsibleFloatingNav extends StatelessWidget {
                   heightFactor: 1,
                   alignment: collapsed
                       ? (s.collapsedAlignment ??
-                          AlignmentDirectional.centerStart)
+                            AlignmentDirectional.centerStart)
                       : (s.maxWidth == null
-                          ? AlignmentDirectional.centerStart
-                          : Alignment.center),
+                            ? AlignmentDirectional.centerStart
+                            : Alignment.center),
                   child: AnimatedOpacity(
                     opacity: collapsedWithBack ? 0 : 1,
                     duration: dur(const Duration(milliseconds: 240)),
@@ -526,8 +535,9 @@ class CollapsibleFloatingNav extends StatelessWidget {
 
   Widget _collapsedContent(CollapsibleFloatingNavStyle s, Color selectedColor) {
     final i = selectedIndex;
-    final item =
-        (i != null && i >= 0 && i < items.length) ? items[i] : items.first;
+    final item = (i != null && i >= 0 && i < items.length)
+        ? items[i]
+        : items.first;
     final custom = item.selectedChild ?? item.child;
     if (s.collapsedIcon == null && custom != null) return custom;
     return Icon(
@@ -565,7 +575,8 @@ class _CircularBackButton extends StatelessWidget {
               ? null
               : Border.all(
                   color: style.backButtonBorderColor!.withValues(
-                    alpha: style.backButtonBorderColor!.a *
+                    alpha:
+                        style.backButtonBorderColor!.a *
                         (style.backButtonBorderOpacity ?? 1).clamp(0.0, 1.0),
                   ),
                   width: style.backButtonBorderWidth ?? 1,
@@ -637,10 +648,11 @@ class _NavPillItem extends StatelessWidget {
     final s = style;
     final foreground = item.enabled
         ? (isSelected
-            ? (item.selectedColor ?? selectedColor)
-            : (item.unselectedColor ?? unselectedColor))
+              ? (item.selectedColor ?? selectedColor)
+              : (item.unselectedColor ?? unselectedColor))
         : unselectedColor.withValues(alpha: 0.4);
-    final baseStyle = Theme.of(context).textTheme.labelSmall ??
+    final baseStyle =
+        Theme.of(context).textTheme.labelSmall ??
         const TextStyle(fontSize: 10.5);
     final labelVisibility =
         s.labelVisibility ?? CollapsibleFloatingNavLabelVisibility.always;
@@ -653,22 +665,25 @@ class _NavPillItem extends StatelessWidget {
     final badgeText = (item.badgeText != null && item.badgeText!.isNotEmpty)
         ? item.badgeText
         : item.badgeCount > 0
-            ? (item.badgeCount > (s.badgeMaxCount ?? 99)
-                ? '${s.badgeMaxCount ?? 99}+'
-                : '${item.badgeCount}')
-            : null;
+        ? (item.badgeCount > (s.badgeMaxCount ?? 99)
+              ? '${s.badgeMaxCount ?? 99}+'
+              : '${item.badgeCount}')
+        : null;
     final showBadge = badgeText != null || item.showBadgeDot;
 
-    final customChild =
-        isSelected ? (item.selectedChild ?? item.child) : item.child;
-    final iconWidget = customChild ??
+    final customChild = isSelected
+        ? (item.selectedChild ?? item.child)
+        : item.child;
+    final iconWidget =
+        customChild ??
         Icon(
           isSelected ? (item.selectedIcon ?? item.icon) : item.icon,
           size: s.iconSize ?? 21,
           color: foreground,
         );
 
-    Widget content = itemBuilder?.call(context, item, isSelected) ??
+    Widget content =
+        itemBuilder?.call(context, item, isSelected) ??
         SizedBox.expand(
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: s.itemPadding ?? 4),
@@ -682,7 +697,7 @@ class _NavPillItem extends StatelessWidget {
                   duration: reduceMotion
                       ? Duration.zero
                       : (s.iconScaleDuration ??
-                          const Duration(milliseconds: 240)),
+                            const Duration(milliseconds: 240)),
                   curve: Curves.easeOutCubic,
                   child: Stack(
                     clipBehavior: Clip.none,
@@ -692,7 +707,8 @@ class _NavPillItem extends StatelessWidget {
                         Positioned(
                           right: -8,
                           top: -5,
-                          child: badgeBuilder?.call(context, item) ??
+                          child:
+                              badgeBuilder?.call(context, item) ??
                               _Badge(
                                 text: item.showBadgeDot && badgeText == null
                                     ? null
@@ -710,16 +726,18 @@ class _NavPillItem extends StatelessWidget {
                     duration: reduceMotion
                         ? Duration.zero
                         : (s.itemAnimationDuration ??
-                            const Duration(milliseconds: 220)),
+                              const Duration(milliseconds: 220)),
                     curve: s.itemAnimationCurve ?? Curves.easeOutCubic,
-                    style: (isSelected
+                    style:
+                        (isSelected
                             ? (s.selectedLabelStyle ?? s.labelStyle)
                             : s.labelStyle) ??
                         baseStyle.copyWith(
                           fontSize: 10.5,
                           height: 1.1,
-                          fontWeight:
-                              isSelected ? FontWeight.w600 : FontWeight.w500,
+                          fontWeight: isSelected
+                              ? FontWeight.w600
+                              : FontWeight.w500,
                           color: foreground,
                         ),
                     child: Text(
@@ -738,12 +756,13 @@ class _NavPillItem extends StatelessWidget {
       content = Tooltip(message: item.tooltip!, child: content);
     }
 
-    final semanticLabel = item.semanticLabel ??
+    final semanticLabel =
+        item.semanticLabel ??
         ((item.badgeText?.isNotEmpty ?? false)
             ? '${item.label}, ${item.badgeText}'
             : item.badgeCount > 0
-                ? '${item.label}, ${item.badgeCount} ${s.unreadSemanticLabel ?? 'unread'}'
-                : item.label);
+            ? '${item.label}, ${item.badgeCount} ${s.unreadSemanticLabel ?? 'unread'}'
+            : item.label);
 
     return Semantics(
       button: true,
@@ -781,8 +800,10 @@ class _Badge extends StatelessWidget {
               ? null
               : Border.all(
                   color: style.badgeBorderColor!.withValues(
-                      alpha: style.badgeBorderColor!.a *
-                          (style.badgeBorderOpacity ?? 1).clamp(0.0, 1.0)),
+                    alpha:
+                        style.badgeBorderColor!.a *
+                        (style.badgeBorderOpacity ?? 1).clamp(0.0, 1.0),
+                  ),
                   width: style.badgeBorderWidth ?? 1,
                 ),
         ),
@@ -798,15 +819,18 @@ class _Badge extends StatelessWidget {
             ? null
             : Border.all(
                 color: style.badgeBorderColor!.withValues(
-                    alpha: style.badgeBorderColor!.a *
-                        (style.badgeBorderOpacity ?? 1).clamp(0.0, 1.0)),
+                  alpha:
+                      style.badgeBorderColor!.a *
+                      (style.badgeBorderOpacity ?? 1).clamp(0.0, 1.0),
+                ),
                 width: style.badgeBorderWidth ?? 1,
               ),
       ),
       alignment: Alignment.center,
       child: Text(
         text!,
-        style: style.badgeTextStyle ??
+        style:
+            style.badgeTextStyle ??
             TextStyle(
               fontSize: 9,
               fontWeight: FontWeight.w700,

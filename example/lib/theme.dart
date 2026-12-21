@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Shared theme for both example entrypoints (main and go_router),
 /// so the pages match the bottom navbar's look: accent seed color,
