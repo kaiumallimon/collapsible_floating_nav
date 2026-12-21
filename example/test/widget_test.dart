@@ -1,5 +1,4 @@
-
-import 'package:floating_bottom_navbar_example/main.dart';
+import 'package:floating_bottom_navbar_example/app.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
