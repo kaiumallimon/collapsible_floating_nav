@@ -174,7 +174,10 @@ class FloatingBottomNavbar extends StatelessWidget {
             (s.borderColor == null
                 ? null
                 : Border.all(
-                    color: s.borderColor!,
+                    color: s.borderColor!.withValues(
+                      alpha: s.borderColor!.a *
+                          (s.borderOpacity ?? 1).clamp(0.0, 1.0),
+                    ),
                     width: s.borderWidth ?? 1,
                   )),
       ),
@@ -228,7 +231,13 @@ class FloatingBottomNavbar extends StatelessWidget {
                                     (s.indicatorBorderColor == null
                                         ? null
                                         : Border.all(
-                                            color: s.indicatorBorderColor!,
+                                            color: s.indicatorBorderColor!
+                                                .withValues(
+                                              alpha: s.indicatorBorderColor!.a *
+                                                  (s.indicatorBorderOpacity ??
+                                                          1)
+                                                      .clamp(0.0, 1.0),
+                                            ),
                                             width: s.indicatorBorderWidth ?? 1,
                                           )),
                                 boxShadow: s.indicatorShadows,
@@ -485,7 +494,10 @@ class _CircularBackButton extends StatelessWidget {
           border: style.backButtonBorderColor == null
               ? null
               : Border.all(
-                  color: style.backButtonBorderColor!,
+                  color: style.backButtonBorderColor!.withValues(
+                    alpha: style.backButtonBorderColor!.a *
+                        (style.backButtonBorderOpacity ?? 1).clamp(0.0, 1.0),
+                  ),
                   width: style.backButtonBorderWidth ?? 1,
                 ),
         ),
@@ -682,7 +694,9 @@ class _Badge extends StatelessWidget {
           border: style.badgeBorderColor == null
               ? null
               : Border.all(
-                  color: style.badgeBorderColor!,
+                  color: style.badgeBorderColor!.withValues(
+                      alpha: style.badgeBorderColor!.a *
+                          (style.badgeBorderOpacity ?? 1).clamp(0.0, 1.0)),
                   width: style.badgeBorderWidth ?? 1,
                 ),
         ),
@@ -697,7 +711,9 @@ class _Badge extends StatelessWidget {
         border: style.badgeBorderColor == null
             ? null
             : Border.all(
-                color: style.badgeBorderColor!,
+                color: style.badgeBorderColor!.withValues(
+                    alpha: style.badgeBorderColor!.a *
+                        (style.badgeBorderOpacity ?? 1).clamp(0.0, 1.0)),
                 width: style.badgeBorderWidth ?? 1,
               ),
       ),

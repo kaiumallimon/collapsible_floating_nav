@@ -30,6 +30,10 @@ class _DemoPageState extends State<DemoPage> {
   bool _outerBorder = false;
   bool _selectedBorder = false;
   double _fadeHeight = 0;
+  double _borderThickness = 1.2;
+  double _borderOpacity = 0.45;
+  double _selectedBorderThickness = 1.2;
+  double _selectedBorderOpacity = 1;
   FloatingNavLabelVisibility _labels = FloatingNavLabelVisibility.always;
   Color _accent = const Color(0xFF7C3AED);
 
@@ -137,12 +141,12 @@ class _DemoPageState extends State<DemoPage> {
               labelVisibility: _labels,
               showFadeGradient: _fade,
               fadeHeight: _fadeHeight,
-              borderColor: _outerBorder
-                  ? _accent.withValues(alpha: 0.45)
-                  : null,
-              borderWidth: 1.2,
+              borderColor: _outerBorder ? _accent : null,
+              borderWidth: _borderThickness,
+              borderOpacity: _borderOpacity,
               indicatorBorderColor: _selectedBorder ? _accent : null,
-              indicatorBorderWidth: 1.2,
+              indicatorBorderWidth: _selectedBorderThickness,
+              indicatorBorderOpacity: _selectedBorderOpacity,
               badgeBorderColor: _outerBorder ? Colors.white : null,
               badgeBorderWidth: 1.5,
               backButtonBorderColor: _outerBorder
@@ -154,6 +158,26 @@ class _DemoPageState extends State<DemoPage> {
           );
         },
       ),
+    );
+  }
+
+  Widget _sliderRow(
+    String label,
+    double value,
+    double max,
+    ValueChanged<double> onChanged,
+  ) {
+    return Row(
+      children: [
+        SizedBox(width: 130, child: Text(label)),
+        Expanded(
+          child: Slider(value: value, max: max, onChanged: onChanged),
+        ),
+        SizedBox(
+          width: 36,
+          child: Text(value.toStringAsFixed(2), textAlign: TextAlign.end),
+        ),
+      ],
     );
   }
 
@@ -201,6 +225,30 @@ class _DemoPageState extends State<DemoPage> {
               title: const Text('Selected item border'),
               value: _selectedBorder,
               onChanged: (v) => setState(() => _selectedBorder = v),
+            ),
+            _sliderRow(
+              'Outer thickness',
+              _borderThickness,
+              4,
+              (v) => setState(() => _borderThickness = v),
+            ),
+            _sliderRow(
+              'Outer opacity',
+              _borderOpacity,
+              1,
+              (v) => setState(() => _borderOpacity = v),
+            ),
+            _sliderRow(
+              'Selected thickness',
+              _selectedBorderThickness,
+              4,
+              (v) => setState(() => _selectedBorderThickness = v),
+            ),
+            _sliderRow(
+              'Selected opacity',
+              _selectedBorderOpacity,
+              1,
+              (v) => setState(() => _selectedBorderOpacity = v),
             ),
             Row(
               children: [

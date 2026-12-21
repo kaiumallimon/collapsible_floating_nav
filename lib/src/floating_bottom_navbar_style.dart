@@ -62,6 +62,7 @@ class FloatingBottomNavbarStyle {
     this.borderColor,
     this.borderWidth,
     this.border,
+    this.borderOpacity,
     this.shadows,
     this.showFadeGradient,
     this.fadeColor,
@@ -81,6 +82,7 @@ class FloatingBottomNavbarStyle {
     this.indicatorBorder,
     this.indicatorGradient,
     this.indicatorShadows,
+    this.indicatorBorderOpacity,
     this.iconSize,
     this.selectedIconScale,
     this.unselectedIconScale,
@@ -98,6 +100,7 @@ class FloatingBottomNavbarStyle {
     this.badgeMaxCount,
     this.badgeBorderColor,
     this.badgeBorderWidth,
+    this.badgeBorderOpacity,
     this.collapsedSize,
     this.collapsedIcon,
     this.collapsedIconSize,
@@ -114,6 +117,7 @@ class FloatingBottomNavbarStyle {
     this.backButtonPosition,
     this.backButtonBorderColor,
     this.backButtonBorderWidth,
+    this.backButtonBorderOpacity,
     this.enableHaptics,
   });
 
@@ -171,6 +175,10 @@ class FloatingBottomNavbarStyle {
   /// Full custom outer border for the pill, for example a [Border] with
   /// different sides. Overrides [borderColor] and [borderWidth].
   final BoxBorder? border;
+
+  /// Outer border opacity, 0 to 1. Multiplies the alpha of
+  /// [borderColor]. Default 1.
+  final double? borderOpacity;
 
   /// Pill shadow. Defaults to a soft shadow, stronger in dark mode.
   final List<BoxShadow>? shadows;
@@ -235,6 +243,10 @@ class FloatingBottomNavbarStyle {
   /// Shadow for the selected item indicator. None by default.
   final List<BoxShadow>? indicatorShadows;
 
+  /// Selected item border opacity, 0 to 1. Multiplies the alpha of
+  /// [indicatorBorderColor]. Default 1.
+  final double? indicatorBorderOpacity;
+
   /// Item icon size. Default 21.
   final double? iconSize;
 
@@ -288,6 +300,9 @@ class FloatingBottomNavbarStyle {
   /// Default 1.
   final double? badgeBorderWidth;
 
+  /// Badge border opacity, 0 to 1. Default 1.
+  final double? badgeBorderOpacity;
+
   /// Collapsed circle size. Default 64.
   final double? collapsedSize;
 
@@ -337,6 +352,9 @@ class FloatingBottomNavbarStyle {
   /// set. Default 1.
   final double? backButtonBorderWidth;
 
+  /// Back button border opacity, 0 to 1. Default 1.
+  final double? backButtonBorderOpacity;
+
   /// Whether selection changes trigger light haptic feedback.
   /// Default false.
   final bool? enableHaptics;
@@ -362,6 +380,7 @@ class FloatingBottomNavbarStyle {
       borderColor: borderColor ?? other.borderColor,
       borderWidth: borderWidth ?? other.borderWidth,
       border: border ?? other.border,
+      borderOpacity: borderOpacity ?? other.borderOpacity,
       shadows: shadows ?? other.shadows,
       showFadeGradient: showFadeGradient ?? other.showFadeGradient,
       fadeColor: fadeColor ?? other.fadeColor,
@@ -384,6 +403,8 @@ class FloatingBottomNavbarStyle {
       indicatorBorder: indicatorBorder ?? other.indicatorBorder,
       indicatorGradient: indicatorGradient ?? other.indicatorGradient,
       indicatorShadows: indicatorShadows ?? other.indicatorShadows,
+      indicatorBorderOpacity:
+          indicatorBorderOpacity ?? other.indicatorBorderOpacity,
       iconSize: iconSize ?? other.iconSize,
       selectedIconScale: selectedIconScale ?? other.selectedIconScale,
       unselectedIconScale: unselectedIconScale ?? other.unselectedIconScale,
@@ -402,6 +423,7 @@ class FloatingBottomNavbarStyle {
       badgeMaxCount: badgeMaxCount ?? other.badgeMaxCount,
       badgeBorderColor: badgeBorderColor ?? other.badgeBorderColor,
       badgeBorderWidth: badgeBorderWidth ?? other.badgeBorderWidth,
+      badgeBorderOpacity: badgeBorderOpacity ?? other.badgeBorderOpacity,
       collapsedSize: collapsedSize ?? other.collapsedSize,
       collapsedIcon: collapsedIcon ?? other.collapsedIcon,
       collapsedIconSize: collapsedIconSize ?? other.collapsedIconSize,
@@ -421,6 +443,8 @@ class FloatingBottomNavbarStyle {
           backButtonBorderColor ?? other.backButtonBorderColor,
       backButtonBorderWidth:
           backButtonBorderWidth ?? other.backButtonBorderWidth,
+      backButtonBorderOpacity:
+          backButtonBorderOpacity ?? other.backButtonBorderOpacity,
       enableHaptics: enableHaptics ?? other.enableHaptics,
     );
   }
