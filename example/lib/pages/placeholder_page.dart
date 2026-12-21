@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-/// Dummy placeholder page in MediTouch style: heading, search pill,
+/// Dummy placeholder page: heading, search pill,
 /// and a scrollable list of rounded cards.
 class PlaceholderPage extends StatelessWidget {
   /// Creates a dummy placeholder page.

@@ -92,7 +92,7 @@ class _DemoPageState extends State<DemoPage> {
       extendBody: true,
       appBar: AppBar(
         title: Text(
-          'MediTouch',
+          'floating_bottom_navbar',
           style: GoogleFonts.bricolageGrotesque(
             fontSize: 20,
             fontWeight: FontWeight.w700,

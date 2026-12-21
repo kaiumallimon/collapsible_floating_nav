@@ -2,7 +2,7 @@ import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-/// MediTouch-style dummy home page: welcome card, upcoming appointment,
+/// Dummy home page: welcome card, upcoming appointment,
 /// quick actions, specialists and medicines carousels.
 class HomePage extends StatelessWidget {
   /// Creates the dummy home page.
@@ -58,6 +58,13 @@ class HomePage extends StatelessWidget {
       ),
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 140),
       children: [
+        // Navbar customization first, so everything can be tested
+        // from the home page without scrolling.
+        sectionRow('Navbar Customization', ''),
+        const SizedBox(height: 10),
+        controlPanel,
+        const SizedBox(height: 18),
+
         // Welcome card
         card(
           child: Column(
@@ -73,7 +80,7 @@ class HomePage extends StatelessWidget {
                   borderRadius: BorderRadius.circular(999),
                 ),
                 child: Text(
-                  'USER PANEL · PATIENT',
+                  'EXAMPLE APP',
                   style: TextStyle(
                     fontSize: 10.5,
                     fontWeight: FontWeight.w700,
@@ -83,7 +90,7 @@ class HomePage extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               Text(
-                'Welcome, Limon',
+                'Welcome back',
                 style: GoogleFonts.bricolageGrotesque(
                   fontSize: 22,
                   fontWeight: FontWeight.w700,
@@ -328,10 +335,6 @@ class HomePage extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 18),
-        sectionRow('Navbar Controls', ''),
-        const SizedBox(height: 10),
-        controlPanel,
       ],
     );
   }

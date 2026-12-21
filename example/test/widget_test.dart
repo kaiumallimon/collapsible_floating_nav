@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   testWidgets('example shows control panel and nav bar', (tester) async {
     await tester.pumpWidget(const ExampleApp());
-    expect(find.text('Welcome, Limon'), findsOneWidget);
+    expect(find.text('Navbar Customization'), findsOneWidget);
     expect(find.text('Home'), findsWidgets);
     expect(find.text('Messages'), findsWidgets);
   });
