@@ -26,6 +26,7 @@ class _DemoPageState extends State<DemoPage> {
   int _badge = 3;
   bool _glass = false;
   bool _fade = true;
+  bool _collapseEnabled = true;
   bool _nested = false;
   bool _outerBorder = false;
   bool _selectedBorder = false;
@@ -212,6 +213,16 @@ class _DemoPageState extends State<DemoPage> {
               subtitle: const Text('Off = content shows through fully'),
               value: _fade,
               onChanged: (v) => setState(() => _fade = v),
+            ),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: const Text('Scroll collapse'),
+              subtitle: const Text('Shrink to one item while scrolling'),
+              value: _collapseEnabled,
+              onChanged: (v) => setState(() {
+                _collapseEnabled = v;
+                _controller.enabled = v;
+              }),
             ),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,

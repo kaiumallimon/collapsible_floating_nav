@@ -50,4 +50,19 @@ void main() {
     expect(c.collapsed.value, isFalse);
     c.dispose();
   });
+
+  test('disabled controller never collapses', () {
+    final c = FloatingBottomNavbarController(enabled: false);
+    c.handleScrollMetrics(_metrics(pixels: 0, max: 1000));
+    c.handleScrollMetrics(_metrics(pixels: 200, max: 1000));
+    expect(c.collapsed.value, isFalse);
+    c.collapse();
+    expect(c.collapsed.value, isFalse);
+    c.enabled = true;
+    c.handleScrollMetrics(_metrics(pixels: 300, max: 1000));
+    expect(c.collapsed.value, isTrue);
+    c.enabled = false;
+    expect(c.collapsed.value, isFalse);
+    c.dispose();
+  });
 }

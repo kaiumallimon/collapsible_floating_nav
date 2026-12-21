@@ -35,7 +35,9 @@ class FloatingBottomNavbarController {
     this.scrollDeltaThreshold = 6,
     this.expandNearTopPixels = 24,
     bool initiallyCollapsed = false,
-  }) : _collapsed = ValueNotifier<bool>(initiallyCollapsed);
+    bool enabled = true,
+  })  : _collapsed = ValueNotifier<bool>(initiallyCollapsed && enabled),
+        _enabled = enabled;
 
   /// Minimum scrollable extent for collapse to engage.
   ///
@@ -54,14 +56,29 @@ class FloatingBottomNavbarController {
   /// At or below this offset the bar always expands. Default 24.
   final double expandNearTopPixels;
 
+  bool _enabled;
+
+  /// Whether scroll-collapse is turned on.
+  ///
+  /// When false, scrolling never shrinks the bar, and turning it off
+  /// while collapsed expands the bar immediately. Default true.
+  bool get enabled => _enabled;
+
+  set enabled(bool value) {
+    _enabled = value;
+    if (!value) expand();
+  }
+
   final ValueNotifier<bool> _collapsed;
   double _lastPixels = 0;
 
   /// Whether the bar is currently collapsed.
   ValueNotifier<bool> get collapsed => _collapsed;
 
-  /// Collapses the bar.
-  void collapse() => _collapsed.value = true;
+  /// Collapses the bar. No-op when [enabled] is false.
+  void collapse() {
+    if (_enabled) _collapsed.value = true;
+  }
 
   /// Expands the bar.
   void expand() => _collapsed.value = false;
@@ -84,6 +101,10 @@ class FloatingBottomNavbarController {
   /// Useful when integrating with a [ScrollController] listener
   /// instead of notifications.
   void handleScrollMetrics(ScrollMetrics metrics) {
+    if (!_enabled) {
+      _lastPixels = metrics.pixels;
+      return;
+    }
     final pixels = metrics.pixels;
     final delta = pixels - _lastPixels;
     _lastPixels = pixels;
