@@ -381,16 +381,23 @@ class FloatingBottomNavbar extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: backAtStart ? [animatedBack, pill] : [pill, animatedBack],
           );
-          if (collapsed) {
-            return Align(
-              heightFactor: 1,
-              alignment:
-                  s.collapsedAlignment ?? AlignmentDirectional.centerStart,
-              child: row,
-            );
-          }
-          return Align(
-              alignment: Alignment.center, heightFactor: 1, child: row);
+          // Keep the same start alignment in both states (unless a
+          // maxWidth centers the expanded pill) so the bar grows
+          // rightward from the collapsed circle instead of expanding
+          // out of the center.
+          return AnimatedAlign(
+            duration: dur(
+              s.collapseDuration ?? const Duration(milliseconds: 420),
+            ),
+            curve: s.collapseCurve ?? Curves.easeOutCubic,
+            heightFactor: 1,
+            alignment: collapsed
+                ? (s.collapsedAlignment ?? AlignmentDirectional.centerStart)
+                : (s.maxWidth == null
+                    ? AlignmentDirectional.centerStart
+                    : Alignment.center),
+            child: row,
+          );
         },
       ),
     );
