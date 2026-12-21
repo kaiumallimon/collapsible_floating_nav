@@ -87,4 +87,21 @@ void main() {
     await tester.tap(find.byIcon(Icons.chevron_left));
     expect(backed, isTrue);
   });
+
+  testWidgets('bar hugs the bottom, does not expand to fill height',
+      (tester) async {
+    await tester.pumpWidget(
+      _app(
+        FloatingBottomNavbar(
+          items: _items,
+          selectedIndex: 0,
+          onDestinationSelected: (_) {},
+        ),
+      ),
+    );
+    final size = tester.getSize(find.byType(FloatingBottomNavbar));
+    final bottom = tester.getBottomLeft(find.byType(FloatingBottomNavbar)).dy;
+    expect(size.height, lessThan(150));
+    expect(bottom, closeTo(600, 1));
+  });
 }

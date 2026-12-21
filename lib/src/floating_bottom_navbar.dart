@@ -383,12 +383,14 @@ class FloatingBottomNavbar extends StatelessWidget {
           );
           if (collapsed) {
             return Align(
+              heightFactor: 1,
               alignment:
                   s.collapsedAlignment ?? AlignmentDirectional.centerStart,
               child: row,
             );
           }
-          return Align(alignment: Alignment.center, child: row);
+          return Align(
+              alignment: Alignment.center, heightFactor: 1, child: row);
         },
       ),
     );
