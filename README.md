@@ -402,7 +402,7 @@ then to your Material theme.
 | `badgeMaxCount` | 99 | Cap before `99+` |
 | `badgeBorderColor` / `Width` / `Opacity` | none | Badge border |
 | `collapsedSize` | 64 | Collapsed circle size |
-| `collapsedIcon` / `collapsedIconSize` / `collapsedIconColor` | first item / 24 / selected | Collapsed content |
+| `collapsedIcon` / `collapsedIconSize` / `collapsedIconColor` | selected item / 24 / selected | Collapsed content |
 | `collapseDuration` / `collapseCurve` | 420ms easeOutCubic | Collapse animation |
 | `collapsedAlignment` | centerStart | Where the circle sits |
 | `backButtonSize` | 60 | Back circle size |

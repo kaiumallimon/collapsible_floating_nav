@@ -122,6 +122,8 @@ class CollapsibleFloatingNavStyle {
     this.backButtonBorderWidth,
     this.backButtonBorderOpacity,
     this.enableHaptics,
+    this.expandSemanticLabel,
+    this.unreadSemanticLabel,
   });
 
   /// Bar height. Default 64.
@@ -310,7 +312,7 @@ class CollapsibleFloatingNavStyle {
   /// Collapsed circle size. Default 64.
   final double? collapsedSize;
 
-  /// Collapsed icon. Defaults to the first item's selected icon.
+  /// Collapsed icon. Defaults to the selected item's selected icon (first item when nothing is selected).
   final IconData? collapsedIcon;
 
   /// Collapsed icon size. Default 24.
@@ -362,6 +364,186 @@ class CollapsibleFloatingNavStyle {
   /// Whether selection changes trigger light haptic feedback.
   /// Default false.
   final bool? enableHaptics;
+
+  /// Screen-reader label for the collapsed expand button.
+  /// Default 'Expand navigation bar'. Set this to localize it.
+  final String? expandSemanticLabel;
+
+  /// Screen-reader suffix announced after an item label when it has
+  /// unread badge count, for example 'Home, 3 unread'.
+  /// Default 'unread'. Set this to localize it.
+  final String? unreadSemanticLabel;
+
+  /// Returns a copy of this style with the given fields replaced.
+  ///
+  /// Note: because every field is nullable, passing null keeps the
+  /// current value instead of clearing it.
+  CollapsibleFloatingNavStyle copyWith({
+    double? height,
+    double? margin,
+    double? topPadding,
+    double? bottomPadding,
+    bool? respectSafeArea,
+    double? maxWidth,
+    BorderRadius? borderRadius,
+    EdgeInsetsGeometry? innerPadding,
+    double? itemPadding,
+    double? iconLabelGap,
+    CollapsibleFloatingNavSurfaceMode? surfaceMode,
+    Color? backgroundColor,
+    double? backgroundOpacity,
+    double? blurSigma,
+    Color? borderColor,
+    double? borderWidth,
+    BoxBorder? border,
+    double? borderOpacity,
+    List<BoxShadow>? shadows,
+    bool? showFadeGradient,
+    Color? fadeColor,
+    List<double>? fadeStops,
+    List<double>? fadeAlphas,
+    double? fadeHeight,
+    Duration? fadeAnimationDuration,
+    Curve? fadeCurve,
+    bool? showIndicator,
+    Color? indicatorColor,
+    BorderRadius? indicatorBorderRadius,
+    EdgeInsetsGeometry? indicatorPadding,
+    Duration? indicatorAnimationDuration,
+    Curve? indicatorCurve,
+    Color? indicatorBorderColor,
+    double? indicatorBorderWidth,
+    BoxBorder? indicatorBorder,
+    Gradient? indicatorGradient,
+    List<BoxShadow>? indicatorShadows,
+    double? indicatorBorderOpacity,
+    double? iconSize,
+    double? selectedIconScale,
+    double? unselectedIconScale,
+    Duration? iconScaleDuration,
+    TextStyle? labelStyle,
+    TextStyle? selectedLabelStyle,
+    CollapsibleFloatingNavLabelVisibility? labelVisibility,
+    Color? selectedColor,
+    Color? unselectedColor,
+    Duration? itemAnimationDuration,
+    Curve? itemAnimationCurve,
+    Color? badgeColor,
+    Color? badgeTextColor,
+    TextStyle? badgeTextStyle,
+    int? badgeMaxCount,
+    Color? badgeBorderColor,
+    double? badgeBorderWidth,
+    double? badgeBorderOpacity,
+    double? collapsedSize,
+    IconData? collapsedIcon,
+    double? collapsedIconSize,
+    Color? collapsedIconColor,
+    Duration? collapseDuration,
+    Curve? collapseCurve,
+    AlignmentGeometry? collapsedAlignment,
+    double? backButtonSize,
+    IconData? backIcon,
+    double? backIconSize,
+    double? backButtonGap,
+    Color? backButtonBackgroundColor,
+    Color? backButtonIconColor,
+    CollapsibleFloatingNavBackButtonPosition? backButtonPosition,
+    Color? backButtonBorderColor,
+    double? backButtonBorderWidth,
+    double? backButtonBorderOpacity,
+    bool? enableHaptics,
+    String? expandSemanticLabel,
+    String? unreadSemanticLabel,
+  }) {
+    return CollapsibleFloatingNavStyle(
+      height: height ?? this.height,
+      margin: margin ?? this.margin,
+      topPadding: topPadding ?? this.topPadding,
+      bottomPadding: bottomPadding ?? this.bottomPadding,
+      respectSafeArea: respectSafeArea ?? this.respectSafeArea,
+      maxWidth: maxWidth ?? this.maxWidth,
+      borderRadius: borderRadius ?? this.borderRadius,
+      innerPadding: innerPadding ?? this.innerPadding,
+      itemPadding: itemPadding ?? this.itemPadding,
+      iconLabelGap: iconLabelGap ?? this.iconLabelGap,
+      surfaceMode: surfaceMode ?? this.surfaceMode,
+      backgroundColor: backgroundColor ?? this.backgroundColor,
+      backgroundOpacity: backgroundOpacity ?? this.backgroundOpacity,
+      blurSigma: blurSigma ?? this.blurSigma,
+      borderColor: borderColor ?? this.borderColor,
+      borderWidth: borderWidth ?? this.borderWidth,
+      border: border ?? this.border,
+      borderOpacity: borderOpacity ?? this.borderOpacity,
+      shadows: shadows ?? this.shadows,
+      showFadeGradient: showFadeGradient ?? this.showFadeGradient,
+      fadeColor: fadeColor ?? this.fadeColor,
+      fadeStops: fadeStops ?? this.fadeStops,
+      fadeAlphas: fadeAlphas ?? this.fadeAlphas,
+      fadeHeight: fadeHeight ?? this.fadeHeight,
+      fadeAnimationDuration:
+          fadeAnimationDuration ?? this.fadeAnimationDuration,
+      fadeCurve: fadeCurve ?? this.fadeCurve,
+      showIndicator: showIndicator ?? this.showIndicator,
+      indicatorColor: indicatorColor ?? this.indicatorColor,
+      indicatorBorderRadius:
+          indicatorBorderRadius ?? this.indicatorBorderRadius,
+      indicatorPadding: indicatorPadding ?? this.indicatorPadding,
+      indicatorAnimationDuration:
+          indicatorAnimationDuration ?? this.indicatorAnimationDuration,
+      indicatorCurve: indicatorCurve ?? this.indicatorCurve,
+      indicatorBorderColor: indicatorBorderColor ?? this.indicatorBorderColor,
+      indicatorBorderWidth: indicatorBorderWidth ?? this.indicatorBorderWidth,
+      indicatorBorder: indicatorBorder ?? this.indicatorBorder,
+      indicatorGradient: indicatorGradient ?? this.indicatorGradient,
+      indicatorShadows: indicatorShadows ?? this.indicatorShadows,
+      indicatorBorderOpacity:
+          indicatorBorderOpacity ?? this.indicatorBorderOpacity,
+      iconSize: iconSize ?? this.iconSize,
+      selectedIconScale: selectedIconScale ?? this.selectedIconScale,
+      unselectedIconScale: unselectedIconScale ?? this.unselectedIconScale,
+      iconScaleDuration: iconScaleDuration ?? this.iconScaleDuration,
+      labelStyle: labelStyle ?? this.labelStyle,
+      selectedLabelStyle: selectedLabelStyle ?? this.selectedLabelStyle,
+      labelVisibility: labelVisibility ?? this.labelVisibility,
+      selectedColor: selectedColor ?? this.selectedColor,
+      unselectedColor: unselectedColor ?? this.unselectedColor,
+      itemAnimationDuration:
+          itemAnimationDuration ?? this.itemAnimationDuration,
+      itemAnimationCurve: itemAnimationCurve ?? this.itemAnimationCurve,
+      badgeColor: badgeColor ?? this.badgeColor,
+      badgeTextColor: badgeTextColor ?? this.badgeTextColor,
+      badgeTextStyle: badgeTextStyle ?? this.badgeTextStyle,
+      badgeMaxCount: badgeMaxCount ?? this.badgeMaxCount,
+      badgeBorderColor: badgeBorderColor ?? this.badgeBorderColor,
+      badgeBorderWidth: badgeBorderWidth ?? this.badgeBorderWidth,
+      badgeBorderOpacity: badgeBorderOpacity ?? this.badgeBorderOpacity,
+      collapsedSize: collapsedSize ?? this.collapsedSize,
+      collapsedIcon: collapsedIcon ?? this.collapsedIcon,
+      collapsedIconSize: collapsedIconSize ?? this.collapsedIconSize,
+      collapsedIconColor: collapsedIconColor ?? this.collapsedIconColor,
+      collapseDuration: collapseDuration ?? this.collapseDuration,
+      collapseCurve: collapseCurve ?? this.collapseCurve,
+      collapsedAlignment: collapsedAlignment ?? this.collapsedAlignment,
+      backButtonSize: backButtonSize ?? this.backButtonSize,
+      backIcon: backIcon ?? this.backIcon,
+      backIconSize: backIconSize ?? this.backIconSize,
+      backButtonGap: backButtonGap ?? this.backButtonGap,
+      backButtonBackgroundColor:
+          backButtonBackgroundColor ?? this.backButtonBackgroundColor,
+      backButtonIconColor: backButtonIconColor ?? this.backButtonIconColor,
+      backButtonPosition: backButtonPosition ?? this.backButtonPosition,
+      backButtonBorderColor:
+          backButtonBorderColor ?? this.backButtonBorderColor,
+      backButtonBorderWidth:
+          backButtonBorderWidth ?? this.backButtonBorderWidth,
+      backButtonBorderOpacity:
+          backButtonBorderOpacity ?? this.backButtonBorderOpacity,
+      enableHaptics: enableHaptics ?? this.enableHaptics,
+      expandSemanticLabel: expandSemanticLabel ?? this.expandSemanticLabel,
+      unreadSemanticLabel: unreadSemanticLabel ?? this.unreadSemanticLabel,
+    );
+  }
 
   /// Returns a style where unset fields fall back to [other].
   CollapsibleFloatingNavStyle merge(CollapsibleFloatingNavStyle? other) {
@@ -450,6 +632,8 @@ class CollapsibleFloatingNavStyle {
       backButtonBorderOpacity:
           backButtonBorderOpacity ?? other.backButtonBorderOpacity,
       enableHaptics: enableHaptics ?? other.enableHaptics,
+      expandSemanticLabel: expandSemanticLabel ?? other.expandSemanticLabel,
+      unreadSemanticLabel: unreadSemanticLabel ?? other.unreadSemanticLabel,
     );
   }
 

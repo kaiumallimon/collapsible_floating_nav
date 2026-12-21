@@ -299,7 +299,7 @@ class CollapsibleFloatingNav extends StatelessWidget {
                 ignoring: !collapsed,
                 child: Semantics(
                   button: true,
-                  label: 'Expand navigation bar',
+                  label: s.expandSemanticLabel ?? 'Expand navigation bar',
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: onExpand == null
@@ -370,14 +370,18 @@ class CollapsibleFloatingNav extends StatelessWidget {
                   ? (collapsedWithBack ? 0 : (s.backButtonGap ?? 10))
                   : 0,
             ),
-            child: backButtonBuilder?.call(context, handleBackTap) ??
-                _CircularBackButton(
-                  style: s,
-                  background: s.backButtonBackgroundColor ?? background,
-                  iconColor: s.backButtonIconColor ?? colors.onSurface,
-                  shadows: shadows,
-                  onTap: handleBackTap,
-                ),
+            child: Semantics(
+              button: true,
+              label: MaterialLocalizations.of(context).backButtonTooltip,
+              child: backButtonBuilder?.call(context, handleBackTap) ??
+                  _CircularBackButton(
+                    style: s,
+                    background: s.backButtonBackgroundColor ?? background,
+                    iconColor: s.backButtonIconColor ?? colors.onSurface,
+                    shadows: shadows,
+                    onTap: handleBackTap,
+                  ),
+            ),
           );
 
     final animatedBack = AnimatedSize(
@@ -519,11 +523,13 @@ class CollapsibleFloatingNav extends StatelessWidget {
   }
 
   Widget _collapsedContent(CollapsibleFloatingNavStyle s, Color selectedColor) {
-    final first = items.first;
-    final custom = first.selectedChild ?? first.child;
+    final i = selectedIndex;
+    final item =
+        (i != null && i >= 0 && i < items.length) ? items[i] : items.first;
+    final custom = item.selectedChild ?? item.child;
     if (s.collapsedIcon == null && custom != null) return custom;
     return Icon(
-      s.collapsedIcon ?? first.selectedIcon ?? first.icon,
+      s.collapsedIcon ?? item.selectedIcon ?? item.icon,
       size: s.collapsedIconSize ?? 24,
       color: s.collapsedIconColor ?? selectedColor,
     );
@@ -732,7 +738,7 @@ class _NavPillItem extends StatelessWidget {
 
     final semanticLabel = item.semanticLabel ??
         (item.badgeCount > 0
-            ? '${item.label}, ${item.badgeCount} unread'
+            ? '${item.label}, ${item.badgeCount} ${s.unreadSemanticLabel ?? 'unread'}'
             : item.label);
 
     return Semantics(
@@ -740,6 +746,8 @@ class _NavPillItem extends StatelessWidget {
       selected: isSelected,
       enabled: item.enabled,
       label: semanticLabel,
+      excludeSemantics: true,
+      onTap: onTap,
       child: GestureDetector(
         onTap: onTap,
         behavior: HitTestBehavior.opaque,
