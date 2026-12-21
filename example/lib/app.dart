@@ -14,6 +14,7 @@ class ExampleApp extends StatefulWidget {
 
 class _ExampleAppState extends State<ExampleApp> {
   ThemeMode _themeMode = ThemeMode.light;
+  Color _accent = const Color(0xFF7C3AED);
 
   @override
   Widget build(BuildContext context) {
@@ -21,10 +22,12 @@ class _ExampleAppState extends State<ExampleApp> {
       title: 'floating_bottom_navbar example',
       debugShowCheckedModeBanner: false,
       themeMode: _themeMode,
-      theme: exampleTheme(Brightness.light),
-      darkTheme: exampleTheme(Brightness.dark),
+      theme: exampleTheme(Brightness.light, seedColor: _accent),
+      darkTheme: exampleTheme(Brightness.dark, seedColor: _accent),
       home: DemoPage(
         isDark: _themeMode == ThemeMode.dark,
+        accent: _accent,
+        onAccentChanged: (color) => setState(() => _accent = color),
         onThemeChanged: (dark) => setState(
           () => _themeMode = dark ? ThemeMode.dark : ThemeMode.light,
         ),

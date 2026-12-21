@@ -8,6 +8,8 @@ class DemoPage extends StatefulWidget {
     super.key,
     required this.isDark,
     required this.onThemeChanged,
+    required this.accent,
+    required this.onAccentChanged,
   });
 
   /// Whether dark mode is on.
@@ -15,6 +17,12 @@ class DemoPage extends StatefulWidget {
 
   /// Called when the dark mode switch changes.
   final ValueChanged<bool> onThemeChanged;
+
+  /// Current accent color, shared with the app theme.
+  final Color accent;
+
+  /// Called when the accent color changes.
+  final ValueChanged<Color> onAccentChanged;
 
   @override
   State<DemoPage> createState() => _DemoPageState();
@@ -36,7 +44,6 @@ class _DemoPageState extends State<DemoPage> {
   double _selectedBorderThickness = 1.2;
   double _selectedBorderOpacity = 1;
   FloatingNavLabelVisibility _labels = FloatingNavLabelVisibility.always;
-  Color _accent = const Color(0xFF7C3AED);
 
   static const _accents = [
     Color(0xFF7C3AED),
@@ -135,23 +142,23 @@ class _DemoPageState extends State<DemoPage> {
               _controller.reset();
             },
             style: FloatingBottomNavbarStyle(
-              selectedColor: _accent,
+              selectedColor: widget.accent,
               surfaceMode: _glass
                   ? FloatingNavSurfaceMode.glass
                   : FloatingNavSurfaceMode.solid,
               labelVisibility: _labels,
               showFadeGradient: _fade,
               fadeHeight: _fadeHeight,
-              borderColor: _outerBorder ? _accent : null,
+              borderColor: _outerBorder ? widget.accent : null,
               borderWidth: _borderThickness,
               borderOpacity: _borderOpacity,
-              indicatorBorderColor: _selectedBorder ? _accent : null,
+              indicatorBorderColor: _selectedBorder ? widget.accent : null,
               indicatorBorderWidth: _selectedBorderThickness,
               indicatorBorderOpacity: _selectedBorderOpacity,
               badgeBorderColor: _outerBorder ? Colors.white : null,
               badgeBorderWidth: 1.5,
               backButtonBorderColor: _outerBorder
-                  ? _accent.withValues(alpha: 0.45)
+                  ? widget.accent.withValues(alpha: 0.45)
                   : null,
               backButtonBorderWidth: 1.2,
               enableHaptics: true,
@@ -312,11 +319,11 @@ class _DemoPageState extends State<DemoPage> {
                   Padding(
                     padding: const EdgeInsets.only(right: 10),
                     child: GestureDetector(
-                      onTap: () => setState(() => _accent = color),
+                      onTap: () => widget.onAccentChanged(color),
                       child: CircleAvatar(
                         radius: 16,
                         backgroundColor: color,
-                        child: _accent == color
+                        child: widget.accent == color
                             ? const Icon(
                                 Icons.check,
                                 size: 16,
