@@ -73,10 +73,10 @@ class CollapsibleFloatingNav extends StatelessWidget {
     this.badgeBuilder,
     this.collapsedBuilder,
     this.backButtonBuilder,
-  }) : assert(items.length > 0, 'items must not be empty.'),
+  }) : assert(items.length >= 2, 'items must contain at least 2 destinations.'),
        assert(items.length <= 5, 'items must contain at most 5 destinations.');
 
-  /// The destinations shown in the bar.
+  /// The destinations shown in the bar. Between 2 and 5 items.
   final List<CollapsibleFloatingNavItem> items;
 
   /// Index of the selected item, or null for no selection.

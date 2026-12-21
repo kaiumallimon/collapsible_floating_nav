@@ -158,6 +158,19 @@ void main() {
     expect(backed, isFalse);
   });
 
+  test('fewer than 2 items is rejected', () {
+    expect(
+      () => CollapsibleFloatingNav(
+        items: const [
+          CollapsibleFloatingNavItem(icon: Icons.circle, label: 'Only'),
+        ],
+        selectedIndex: 0,
+        onDestinationSelected: (_) {},
+      ),
+      throwsAssertionError,
+    );
+  });
+
   test('more than 5 items is rejected', () {
     expect(
       () => CollapsibleFloatingNav(

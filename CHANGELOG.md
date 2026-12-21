@@ -1,3 +1,8 @@
+## 0.1.1
+
+- Minimum of 2 destinations is now enforced (maximum remains 5).
+- Cropped light screenshot used as the pub.dev thumbnail.
+
 ## 0.1.0
 
 - Safe inside legacy `package:flutter/material.dart` apps: the back

@@ -34,7 +34,7 @@ Built on the standalone `material_ui` package.
 - **Detached back button** — on nested routes, show a separate circular
   back button beside the pill. Collapsed in a nested route, only the back
   button shows; tapping it expands first, tapping again goes back.
-- **Up to 5 destinations**, responsive from narrow phones to tablets
+- **2 to 5 destinations**, responsive from narrow phones to tablets
   (with `maxWidth`), safe-area aware.
 - **Sliding indicator** with gradient, border, and shadow customization.
 - **Badges** — count (capped at `99+`), custom text, or a dot.
