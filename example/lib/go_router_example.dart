@@ -160,7 +160,7 @@ class _ShellPageState extends State<_ShellPage> {
 
     return Scaffold(
       extendBody: true,
-      appBar: AppBar(title: const Text('go_router example')),
+      appBar: AppBar(title: const Text('Collapsible Floating Nav (go_router)')),
       body: NotificationListener<ScrollNotification>(
         onNotification: _controller.handleScrollNotification,
         child: shell,

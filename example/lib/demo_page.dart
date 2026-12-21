@@ -108,7 +108,7 @@ class _DemoPageState extends State<DemoPage> {
 
     return Scaffold(
       extendBody: true,
-      appBar: AppBar(title: const Text('Floating Bottom Navbar Example')),
+      appBar: AppBar(title: const Text('Collapsible Floating Nav')),
       body: NotificationListener<ScrollNotification>(
         onNotification: _controller.handleScrollNotification,
         child: ListView.builder(
