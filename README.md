@@ -349,7 +349,7 @@ then to your Material theme.
 | `iconLabelGap` | 3 | Gap between icon and label |
 | `surfaceMode` | solid | solid / glass / translucent |
 | `backgroundColor` | white / dark surface | Pill background |
-| `backgroundOpacity` | 0.72 glass, 0.92 translucent | Background alpha |
+| `backgroundOpacity` | 0.55 glass, 0.92 translucent | Background alpha |
 | `blurSigma` | 18 | Glass blur strength |
 | `borderColor` / `borderWidth` / `borderOpacity` | none | Outer border |
 | `border` | none | Full custom outer `BoxBorder` |
