@@ -142,7 +142,7 @@ class FloatingBottomNavbar extends StatelessWidget {
     final background = switch (surfaceMode) {
       FloatingNavSurfaceMode.solid => baseBackground,
       FloatingNavSurfaceMode.glass => baseBackground.withValues(
-          alpha: s.backgroundOpacity ?? 0.72,
+          alpha: s.backgroundOpacity ?? 0.55,
         ),
       FloatingNavSurfaceMode.translucent => baseBackground.withValues(
           alpha: s.backgroundOpacity ?? 0.92,
@@ -382,98 +382,121 @@ class FloatingBottomNavbar extends StatelessWidget {
             FloatingNavBackButtonPosition.leading;
 
     final showFade = s.showFadeGradient ?? true;
-    return AnimatedContainer(
-      duration: dur(
-        s.fadeAnimationDuration ?? const Duration(milliseconds: 300),
-      ),
-      curve: s.fadeCurve ?? Curves.easeOut,
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.bottomCenter,
-          end: Alignment.topCenter,
-          colors: [
-            for (final alpha in s.fadeAlphas ?? const [1.0, 0.90, 0.50, 0.0])
-              fadeColor.withValues(alpha: showFade ? alpha : 0),
-          ],
-          stops: s.fadeStops ?? const [0.0, 0.45, 0.80, 1.0],
-        ),
-      ),
-      padding: EdgeInsets.fromLTRB(
-        margin,
-        (s.topPadding ?? 14) + (s.fadeHeight ?? 0),
-        margin,
-        bottomPadding,
-      ),
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final backSpace = onBack == null
-              ? 0.0
-              : (s.backButtonSize ?? 60) + (s.backButtonGap ?? 10);
-          final available = constraints.maxWidth - backSpace;
-          final expandedWidth = s.maxWidth == null
-              ? available
-              : (s.maxWidth! < available ? s.maxWidth! : available);
-          final pill = AnimatedContainer(
-            duration: dur(
-              s.collapseDuration ?? const Duration(milliseconds: 420),
-            ),
-            curve: s.collapseCurve ?? Curves.easeOutCubic,
-            width: collapsedWithBack
-                ? 0
-                : collapsed
-                    ? (s.collapsedSize ?? 64)
-                    : expandedWidth,
-            // Clamp during the back-button toggle animation, when the
-            // pill width is still animating down but the back button
-            // already takes its space, otherwise the row overflows.
-            constraints: BoxConstraints(maxWidth: available),
-            child: RepaintBoundary(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  borderRadius: radius,
-                  boxShadow: shadows,
-                ),
-                child: pillContent,
-              ),
-            ),
-          );
-          // The pill lives in a Flexible slot so it can never exceed
-          // the space left by the back button, even mid-animation
-          // when their widths are animating at different rates.
-          // Alignment stays at the start in both states (unless a
-          // maxWidth centers the expanded pill) so the bar grows
-          // rightward from the collapsed circle instead of expanding
-          // out of the center.
-          final pillSlot = Flexible(
-            child: AnimatedAlign(
+    final fadeExtent = (s.topPadding ?? 14) + (s.fadeHeight ?? 0);
+    // The fade sits above the pill, never behind it, so glass and
+    // translucent surfaces blur the real content underneath instead
+    // of an opaque gradient.
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        Positioned(
+          left: 0,
+          right: 0,
+          top: 0,
+          height: surfaceMode == FloatingNavSurfaceMode.solid
+              ? fadeExtent + height
+              : fadeExtent,
+          child: IgnorePointer(
+            child: AnimatedContainer(
               duration: dur(
-                s.collapseDuration ?? const Duration(milliseconds: 420),
+                s.fadeAnimationDuration ?? const Duration(milliseconds: 300),
               ),
-              curve: s.collapseCurve ?? Curves.easeOutCubic,
-              heightFactor: 1,
-              alignment: collapsed
-                  ? (s.collapsedAlignment ?? AlignmentDirectional.centerStart)
-                  : (s.maxWidth == null
-                      ? AlignmentDirectional.centerStart
-                      : Alignment.center),
-              child: AnimatedOpacity(
-                opacity: collapsedWithBack ? 0 : 1,
-                duration: dur(const Duration(milliseconds: 240)),
-                curve: Curves.easeOutCubic,
-                child: IgnorePointer(
-                  ignoring: collapsedWithBack,
-                  child: pill,
+              curve: s.fadeCurve ?? Curves.easeOut,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.bottomCenter,
+                  end: Alignment.topCenter,
+                  colors: [
+                    for (final alpha
+                        in s.fadeAlphas ?? const [1.0, 0.90, 0.50, 0.0])
+                      fadeColor.withValues(alpha: showFade ? alpha : 0),
+                  ],
+                  stops: s.fadeStops ?? const [0.0, 0.45, 0.80, 1.0],
                 ),
               ),
             ),
-          );
-          return Row(
-            children: backAtStart
-                ? [animatedBack, pillSlot]
-                : [pillSlot, animatedBack],
-          );
-        },
-      ),
+          ),
+        ),
+        Padding(
+          padding: EdgeInsets.fromLTRB(
+            margin,
+            (s.topPadding ?? 14) + (s.fadeHeight ?? 0),
+            margin,
+            bottomPadding,
+          ),
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final backSpace = onBack == null
+                  ? 0.0
+                  : (s.backButtonSize ?? 60) + (s.backButtonGap ?? 10);
+              final available = constraints.maxWidth - backSpace;
+              final expandedWidth = s.maxWidth == null
+                  ? available
+                  : (s.maxWidth! < available ? s.maxWidth! : available);
+              final pill = AnimatedContainer(
+                duration: dur(
+                  s.collapseDuration ?? const Duration(milliseconds: 420),
+                ),
+                curve: s.collapseCurve ?? Curves.easeOutCubic,
+                width: collapsedWithBack
+                    ? 0
+                    : collapsed
+                        ? (s.collapsedSize ?? 64)
+                        : expandedWidth,
+                // Clamp during the back-button toggle animation, when the
+                // pill width is still animating down but the back button
+                // already takes its space, otherwise the row overflows.
+                constraints: BoxConstraints(maxWidth: available),
+                child: RepaintBoundary(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      borderRadius: radius,
+                      boxShadow: shadows,
+                    ),
+                    child: pillContent,
+                  ),
+                ),
+              );
+              // The pill lives in a Flexible slot so it can never exceed
+              // the space left by the back button, even mid-animation
+              // when their widths are animating at different rates.
+              // Alignment stays at the start in both states (unless a
+              // maxWidth centers the expanded pill) so the bar grows
+              // rightward from the collapsed circle instead of expanding
+              // out of the center.
+              final pillSlot = Flexible(
+                child: AnimatedAlign(
+                  duration: dur(
+                    s.collapseDuration ?? const Duration(milliseconds: 420),
+                  ),
+                  curve: s.collapseCurve ?? Curves.easeOutCubic,
+                  heightFactor: 1,
+                  alignment: collapsed
+                      ? (s.collapsedAlignment ??
+                          AlignmentDirectional.centerStart)
+                      : (s.maxWidth == null
+                          ? AlignmentDirectional.centerStart
+                          : Alignment.center),
+                  child: AnimatedOpacity(
+                    opacity: collapsedWithBack ? 0 : 1,
+                    duration: dur(const Duration(milliseconds: 240)),
+                    curve: Curves.easeOutCubic,
+                    child: IgnorePointer(
+                      ignoring: collapsedWithBack,
+                      child: pill,
+                    ),
+                  ),
+                ),
+              );
+              return Row(
+                children: backAtStart
+                    ? [animatedBack, pillSlot]
+                    : [pillSlot, animatedBack],
+              );
+            },
+          ),
+        ),
+      ],
     );
   }
 
@@ -523,23 +546,35 @@ class _CircularBackButton extends StatelessWidget {
                 ),
         ),
         child: ClipOval(
-          child: Material(
-            color: background,
-            shape: const CircleBorder(),
-            child: InkWell(
-              onTap: onTap,
-              customBorder: const CircleBorder(),
-              child: SizedBox(
-                width: size,
-                height: size,
-                child: Center(
-                  child: Icon(
-                    style.backIcon ?? Icons.chevron_left,
-                    size: style.backIconSize ?? 22,
-                    color: iconColor,
+          child: background.a < 1
+              ? BackdropFilter(
+                  filter: ui.ImageFilter.blur(
+                    sigmaX: style.blurSigma ?? 18,
+                    sigmaY: style.blurSigma ?? 18,
                   ),
-                ),
-              ),
+                  child: _material(size),
+                )
+              : _material(size),
+        ),
+      ),
+    );
+  }
+
+  Widget _material(double size) {
+    return Material(
+      color: background,
+      shape: const CircleBorder(),
+      child: InkWell(
+        onTap: onTap,
+        customBorder: const CircleBorder(),
+        child: SizedBox(
+          width: size,
+          height: size,
+          child: Center(
+            child: Icon(
+              style.backIcon ?? Icons.chevron_left,
+              size: style.backIconSize ?? 22,
+              color: iconColor,
             ),
           ),
         ),
