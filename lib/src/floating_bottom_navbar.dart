@@ -327,38 +327,47 @@ class FloatingBottomNavbar extends StatelessWidget {
       pillContent = ClipRRect(borderRadius: radius, child: pillContent);
     }
 
+    // Nested + collapsed: show only the back button. Tapping it
+    // expands the bar first; tapping again (now expanded) goes back.
+    final collapsedWithBack = collapsed && onBack != null && onExpand != null;
+
+    void handleBackTap() {
+      if (s.enableHaptics ?? false) {
+        HapticFeedback.lightImpact();
+      }
+      if (collapsedWithBack) {
+        onExpand!();
+      } else {
+        onBack!();
+      }
+    }
+
     final backButton = onBack == null
         ? const SizedBox.shrink()
-        : Padding(
+        : AnimatedPadding(
+            duration: dur(
+              s.collapseDuration ?? const Duration(milliseconds: 420),
+            ),
+            curve: s.collapseCurve ?? Curves.easeOutCubic,
             padding: EdgeInsetsDirectional.only(
               end: (s.backButtonPosition ??
                           FloatingNavBackButtonPosition.leading) ==
                       FloatingNavBackButtonPosition.leading
-                  ? (s.backButtonGap ?? 10)
+                  ? (collapsedWithBack ? 0 : (s.backButtonGap ?? 10))
                   : 0,
               start: (s.backButtonPosition ??
                           FloatingNavBackButtonPosition.leading) ==
                       FloatingNavBackButtonPosition.trailing
-                  ? (s.backButtonGap ?? 10)
+                  ? (collapsedWithBack ? 0 : (s.backButtonGap ?? 10))
                   : 0,
             ),
-            child: backButtonBuilder?.call(context, () {
-                  if (s.enableHaptics ?? false) {
-                    HapticFeedback.lightImpact();
-                  }
-                  onBack!();
-                }) ??
+            child: backButtonBuilder?.call(context, handleBackTap) ??
                 _CircularBackButton(
                   style: s,
                   background: s.backButtonBackgroundColor ?? background,
                   iconColor: s.backButtonIconColor ?? colors.onSurface,
                   shadows: shadows,
-                  onTap: () {
-                    if (s.enableHaptics ?? false) {
-                      HapticFeedback.lightImpact();
-                    }
-                    onBack!();
-                  },
+                  onTap: handleBackTap,
                 ),
           );
 
@@ -409,7 +418,11 @@ class FloatingBottomNavbar extends StatelessWidget {
               s.collapseDuration ?? const Duration(milliseconds: 420),
             ),
             curve: s.collapseCurve ?? Curves.easeOutCubic,
-            width: collapsed ? (s.collapsedSize ?? 64) : expandedWidth,
+            width: collapsedWithBack
+                ? 0
+                : collapsed
+                    ? (s.collapsedSize ?? 64)
+                    : expandedWidth,
             // Clamp during the back-button toggle animation, when the
             // pill width is still animating down but the back button
             // already takes its space, otherwise the row overflows.
@@ -443,7 +456,15 @@ class FloatingBottomNavbar extends StatelessWidget {
                   : (s.maxWidth == null
                       ? AlignmentDirectional.centerStart
                       : Alignment.center),
-              child: pill,
+              child: AnimatedOpacity(
+                opacity: collapsedWithBack ? 0 : 1,
+                duration: dur(const Duration(milliseconds: 240)),
+                curve: Curves.easeOutCubic,
+                child: IgnorePointer(
+                  ignoring: collapsedWithBack,
+                  child: pill,
+                ),
+              ),
             ),
           );
           return Row(

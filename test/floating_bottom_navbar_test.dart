@@ -124,4 +124,31 @@ void main() {
     await tester.pump(const Duration(milliseconds: 100));
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('nested collapsed shows only back, tap expands first',
+      (tester) async {
+    var backed = false;
+    var expanded = false;
+    await tester.pumpWidget(
+      _app(
+        FloatingBottomNavbar(
+          items: _items,
+          selectedIndex: null,
+          collapsed: true,
+          onExpand: () => expanded = true,
+          onBack: () => backed = true,
+          onDestinationSelected: (_) {},
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    // Only the back chevron is visible; the collapsed circle is gone.
+    expect(find.byIcon(Icons.chevron_left), findsOneWidget);
+    // Pill is shrunk to zero width behind the back button.
+    final pill = find.byType(AnimatedContainer).last;
+    expect(tester.getSize(pill).width, 0);
+    await tester.tap(find.byIcon(Icons.chevron_left));
+    expect(expanded, isTrue);
+    expect(backed, isFalse);
+  });
 }
