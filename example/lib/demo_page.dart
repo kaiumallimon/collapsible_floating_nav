@@ -39,6 +39,7 @@ class _DemoPageState extends State<DemoPage> {
   bool _outerBorder = false;
   bool _selectedBorder = false;
   double _fadeHeight = 0;
+  Color? _barBackground;
   double _borderThickness = 1.2;
   double _borderOpacity = 0.45;
   double _selectedBorderThickness = 1.2;
@@ -143,6 +144,7 @@ class _DemoPageState extends State<DemoPage> {
             },
             style: FloatingBottomNavbarStyle(
               selectedColor: widget.accent,
+              backgroundColor: _barBackground,
               surfaceMode: _glass
                   ? FloatingNavSurfaceMode.glass
                   : FloatingNavSurfaceMode.solid,
@@ -331,6 +333,28 @@ class _DemoPageState extends State<DemoPage> {
                               )
                             : null,
                       ),
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            const Text('Navbar background'),
+            const SizedBox(height: 6),
+            Row(
+              children: [
+                for (final entry in <(String, Color?)>[
+                  ('Default', null),
+                  ('White', Colors.white),
+                  ('Black', Colors.black),
+                  ('Accent tint', widget.accent.withValues(alpha: 0.15)),
+                ])
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: ChoiceChip(
+                      label: Text(entry.$1),
+                      selected: _barBackground == entry.$2,
+                      onSelected: (_) =>
+                          setState(() => _barBackground = entry.$2),
                     ),
                   ),
               ],
