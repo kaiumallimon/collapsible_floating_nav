@@ -381,26 +381,32 @@ class FloatingBottomNavbar extends StatelessWidget {
               ),
             ),
           );
-          final row = Row(
-            mainAxisSize: MainAxisSize.min,
-            children: backAtStart ? [animatedBack, pill] : [pill, animatedBack],
-          );
-          // Keep the same start alignment in both states (unless a
+          // The pill lives in a Flexible slot so it can never exceed
+          // the space left by the back button, even mid-animation
+          // when their widths are animating at different rates.
+          // Alignment stays at the start in both states (unless a
           // maxWidth centers the expanded pill) so the bar grows
           // rightward from the collapsed circle instead of expanding
           // out of the center.
-          return AnimatedAlign(
-            duration: dur(
-              s.collapseDuration ?? const Duration(milliseconds: 420),
+          final pillSlot = Flexible(
+            child: AnimatedAlign(
+              duration: dur(
+                s.collapseDuration ?? const Duration(milliseconds: 420),
+              ),
+              curve: s.collapseCurve ?? Curves.easeOutCubic,
+              heightFactor: 1,
+              alignment: collapsed
+                  ? (s.collapsedAlignment ?? AlignmentDirectional.centerStart)
+                  : (s.maxWidth == null
+                      ? AlignmentDirectional.centerStart
+                      : Alignment.center),
+              child: pill,
             ),
-            curve: s.collapseCurve ?? Curves.easeOutCubic,
-            heightFactor: 1,
-            alignment: collapsed
-                ? (s.collapsedAlignment ?? AlignmentDirectional.centerStart)
-                : (s.maxWidth == null
-                    ? AlignmentDirectional.centerStart
-                    : Alignment.center),
-            child: row,
+          );
+          return Row(
+            children: backAtStart
+                ? [animatedBack, pillSlot]
+                : [pillSlot, animatedBack],
           );
         },
       ),
