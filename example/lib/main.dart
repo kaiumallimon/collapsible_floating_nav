@@ -1,4 +1,5 @@
 import 'package:floating_bottom_navbar/floating_bottom_navbar.dart';
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 
 void main() => runApp(const ExampleApp());
@@ -80,23 +81,23 @@ class _DemoPageState extends State<DemoPage> {
 
   List<FloatingBottomNavItem> get _items => [
     const FloatingBottomNavItem(
-      icon: Icons.home_outlined,
-      selectedIcon: Icons.home,
+      icon: FluentIcons.home_24_regular,
+      selectedIcon: FluentIcons.home_24_filled,
       label: 'Home',
     ),
     const FloatingBottomNavItem(
-      icon: Icons.medical_services_outlined,
-      selectedIcon: Icons.medical_services,
+      icon: FluentIcons.stethoscope_24_regular,
+      selectedIcon: FluentIcons.stethoscope_24_filled,
       label: 'Doctors',
     ),
     const FloatingBottomNavItem(
-      icon: Icons.medication_outlined,
-      selectedIcon: Icons.medication,
+      icon: FluentIcons.pill_24_regular,
+      selectedIcon: FluentIcons.pill_24_filled,
       label: 'Medicines',
     ),
     FloatingBottomNavItem(
-      icon: Icons.chat_bubble_outline,
-      selectedIcon: Icons.chat_bubble,
+      icon: FluentIcons.chat_24_regular,
+      selectedIcon: FluentIcons.chat_24_filled,
       label: 'Messages',
       badgeCount: _badge,
     ),
