@@ -1,17 +1,19 @@
-# floating_bottom_navbar_example
+# floating_bottom_navbar example
 
-A new Flutter project.
+Live control panel for the package: dark mode, glass surface, fade
+gradient, scroll-collapse on/off, outer and selected-item borders with
+thickness and opacity sliders, label visibility, accent colors, navbar
+background, badge counter, and nested-route detached back button.
 
-## Getting Started
+Run it:
 
-This project is a starting point for a Flutter application.
+```sh
+flutter run
+```
 
-A few resources to get you started if this is your first Flutter project:
+A separate go_router example with `StatefulShellRoute` branches, re-tap
+to pop to root, and a nested route:
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```sh
+flutter run -t lib/go_router_example.dart
+```

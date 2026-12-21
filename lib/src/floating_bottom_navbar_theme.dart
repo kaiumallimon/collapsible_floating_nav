@@ -1,3 +1,6 @@
+// Kept for compatibility with Flutter >= 3.27; newer Flutter
+// deprecates this import in favor of material_ui.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 import 'floating_bottom_navbar_style.dart';
