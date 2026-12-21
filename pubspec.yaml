@@ -5,6 +5,18 @@ version: 0.1.0
 homepage: https://github.com/kaiumallimon/floating_bottom_navbar
 repository: https://github.com/kaiumallimon/floating_bottom_navbar
 issue_tracker: https://github.com/kaiumallimon/floating_bottom_navbar/issues
+screenshots:
+  - description: Light mode floating pill navigation bar
+    path: screenshots/light.jpg
+  - description: Dark mode
+    path: screenshots/dark.jpg
+  - description: Glass surface with backdrop blur
+    path: screenshots/glass.jpg
+  - description: Scroll-collapse to a circular button
+    path: screenshots/scroll-collapse.jpg
+  - description: Nested route with detached back button
+    path: screenshots/nested.jpg
+
 topics:
   - navigation
   - bottom-navigation-bar
