@@ -6,37 +6,6 @@ scroll-collapse to a single circular button. Solid surface by default for
 smooth performance on low-end Android, optional frosted-glass blur.
 Built on the standalone `material_ui` package.
 
-## Using in a `package:flutter/material.dart` app
-
-The bar is safe to use in an app that still imports the in-framework
-`package:flutter/material.dart`, but with limits: your app's theme is
-not picked up, and `CollapsibleFloatingNavTheme` cannot be registered
-in a legacy `ThemeData`. Pass colors explicitly through `style:`
-instead, using `material_ui` types:
-
-```dart
-import 'package:collapsible_floating_nav/collapsible_floating_nav.dart';
-import 'package:flutter/material.dart';
-import 'package:material_ui/material_ui.dart' as mui;
-
-CollapsibleFloatingNav(
-  selectedIndex: index,
-  onDestinationSelected: (i) => setState(() => index = i),
-  style: const CollapsibleFloatingNavStyle(
-    backgroundColor: mui.Colors.white,
-    selectedColor: mui.Color(0xFF7C3AED),
-    unselectedColor: mui.Colors.grey,
-    fadeColor: mui.Colors.white,
-  ),
-  items: const [
-    CollapsibleFloatingNavItem(icon: mui.Icons.home, label: 'Home'),
-    CollapsibleFloatingNavItem(icon: mui.Icons.search, label: 'Search'),
-  ],
-)
-```
-
-For dark mode, choose the style colors based on your app's brightness.
-
 **Light**
 
 ![Light](screenshots/cropped/light.jpg)
@@ -448,6 +417,37 @@ then to your Material theme.
 | `backButtonPosition` | leading | leading / trailing |
 | `backButtonBorderColor` / `Width` / `Opacity` | none | Back border |
 | `enableHaptics` | false | Haptic feedback on taps |
+
+## Using in a `package:flutter/material.dart` app
+
+The bar is safe to use in an app that still imports the in-framework
+`package:flutter/material.dart`, but with limits: your app's theme is
+not picked up, and `CollapsibleFloatingNavTheme` cannot be registered
+in a legacy `ThemeData`. Pass colors explicitly through `style:`
+instead, using `material_ui` types:
+
+```dart
+import 'package:collapsible_floating_nav/collapsible_floating_nav.dart';
+import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart' as mui;
+
+CollapsibleFloatingNav(
+  selectedIndex: index,
+  onDestinationSelected: (i) => setState(() => index = i),
+  style: const CollapsibleFloatingNavStyle(
+    backgroundColor: mui.Colors.white,
+    selectedColor: mui.Color(0xFF7C3AED),
+    unselectedColor: mui.Colors.grey,
+    fadeColor: mui.Colors.white,
+  ),
+  items: const [
+    CollapsibleFloatingNavItem(icon: mui.Icons.home, label: 'Home'),
+    CollapsibleFloatingNavItem(icon: mui.Icons.search, label: 'Search'),
+  ],
+)
+```
+
+For dark mode, choose the style colors based on your app's brightness.
 
 ## FAQ
 
