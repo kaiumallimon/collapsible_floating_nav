@@ -258,35 +258,38 @@ class CollapsibleFloatingNav extends StatelessWidget {
                             ),
                           ),
                         ),
-                      Row(
-                        children: [
-                          for (int i = 0; i < items.length; i++)
-                            Expanded(
-                              child: _NavPillItem(
-                                item: items[i],
-                                isSelected: i == activeIdx,
-                                style: s,
-                                selectedColor: selectedColor,
-                                unselectedColor: unselectedColor,
-                                reduceMotion: reduceMotion,
-                                itemBuilder: itemBuilder,
-                                badgeBuilder: badgeBuilder,
-                                onTap: items[i].enabled
-                                    ? () {
-                                        if (s.enableHaptics ?? false) {
-                                          HapticFeedback.lightImpact();
+                      MediaQuery.withClampedTextScaling(
+                        maxScaleFactor: 1.3,
+                        child: Row(
+                          children: [
+                            for (int i = 0; i < items.length; i++)
+                              Expanded(
+                                child: _NavPillItem(
+                                  item: items[i],
+                                  isSelected: i == activeIdx,
+                                  style: s,
+                                  selectedColor: selectedColor,
+                                  unselectedColor: unselectedColor,
+                                  reduceMotion: reduceMotion,
+                                  itemBuilder: itemBuilder,
+                                  badgeBuilder: badgeBuilder,
+                                  onTap: items[i].enabled
+                                      ? () {
+                                          if (s.enableHaptics ?? false) {
+                                            HapticFeedback.lightImpact();
+                                          }
+                                          if (i == selectedIndex &&
+                                              onReselect != null) {
+                                            onReselect!(i);
+                                          } else {
+                                            onDestinationSelected(i);
+                                          }
                                         }
-                                        if (i == selectedIndex &&
-                                            onReselect != null) {
-                                          onReselect!(i);
-                                        } else {
-                                          onDestinationSelected(i);
-                                        }
-                                      }
-                                    : null,
+                                      : null,
+                                ),
                               ),
-                            ),
-                        ],
+                          ],
+                        ),
                       ),
                     ],
                   );
@@ -304,20 +307,25 @@ class CollapsibleFloatingNav extends StatelessWidget {
                 child: Semantics(
                   button: true,
                   label: s.expandSemanticLabel ?? 'Expand navigation bar',
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: onExpand == null
-                        ? null
-                        : () {
-                            if (s.enableHaptics ?? false) {
-                              HapticFeedback.lightImpact();
-                            }
-                            onExpand!();
-                          },
-                    child: Center(
-                      child:
-                          collapsedBuilder?.call(context) ??
-                          _collapsedContent(s, selectedColor),
+                  excludeSemantics: true,
+                  onTap: onExpand,
+                  child: Material(
+                    type: MaterialType.transparency,
+                    child: InkWell(
+                      customBorder: const CircleBorder(),
+                      onTap: onExpand == null
+                          ? null
+                          : () {
+                              if (s.enableHaptics ?? false) {
+                                HapticFeedback.lightImpact();
+                              }
+                              onExpand!();
+                            },
+                      child: Center(
+                        child:
+                            collapsedBuilder?.call(context) ??
+                            _collapsedContent(s, selectedColor),
+                      ),
                     ),
                   ),
                 ),
@@ -389,6 +397,8 @@ class CollapsibleFloatingNav extends StatelessWidget {
                     background: s.backButtonBackgroundColor ?? background,
                     iconColor: s.backButtonIconColor ?? colors.onSurface,
                     shadows: shadows,
+                    blur:
+                        surfaceMode == CollapsibleFloatingNavSurfaceMode.glass,
                     onTap: handleBackTap,
                   ),
             ),
@@ -474,7 +484,7 @@ class CollapsibleFloatingNav extends StatelessWidget {
                 width: collapsedWithBack
                     ? 0
                     : collapsed
-                    ? (s.collapsedSize ?? 64)
+                    ? (s.collapsedSize ?? height)
                     : expandedWidth,
                 // Clamp during the back-button toggle animation, when the
                 // pill width is still animating down but the back button
@@ -554,6 +564,7 @@ class _CircularBackButton extends StatelessWidget {
     required this.background,
     required this.iconColor,
     required this.shadows,
+    required this.blur,
     required this.onTap,
   });
 
@@ -561,6 +572,7 @@ class _CircularBackButton extends StatelessWidget {
   final Color background;
   final Color iconColor;
   final List<BoxShadow> shadows;
+  final bool blur;
   final VoidCallback onTap;
 
   @override
@@ -583,7 +595,7 @@ class _CircularBackButton extends StatelessWidget {
                 ),
         ),
         child: ClipOval(
-          child: background.a < 1
+          child: blur && background.a < 1
               ? BackdropFilter(
                   filter: ui.ImageFilter.blur(
                     sigmaX: style.blurSigma ?? 18,
@@ -710,11 +722,16 @@ class _NavPillItem extends StatelessWidget {
                           child:
                               badgeBuilder?.call(context, item) ??
                               _Badge(
-                                text: item.showBadgeDot && badgeText == null
-                                    ? null
-                                    : badgeText,
+                                text: item.showBadgeDot ? null : badgeText,
                                 style: s,
                                 color: s.badgeColor ?? selectedColor,
+                                textColor:
+                                    s.badgeTextColor ??
+                                    (s.badgeColor == null
+                                        ? Theme.of(context)
+                                              .colorScheme
+                                              .onPrimary
+                                        : Colors.white),
                               ),
                         ),
                     ],
@@ -771,21 +788,30 @@ class _NavPillItem extends StatelessWidget {
       label: semanticLabel,
       excludeSemantics: true,
       onTap: onTap,
-      child: GestureDetector(
-        onTap: onTap,
-        behavior: HitTestBehavior.opaque,
-        child: content,
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          onTap: onTap,
+          customBorder: const StadiumBorder(),
+          child: content,
+        ),
       ),
     );
   }
 }
 
 class _Badge extends StatelessWidget {
-  const _Badge({required this.text, required this.style, required this.color});
+  const _Badge({
+    required this.text,
+    required this.style,
+    required this.color,
+    required this.textColor,
+  });
 
   final String? text;
   final CollapsibleFloatingNavStyle style;
   final Color color;
+  final Color textColor;
 
   @override
   Widget build(BuildContext context) {
@@ -834,7 +860,7 @@ class _Badge extends StatelessWidget {
             TextStyle(
               fontSize: 9,
               fontWeight: FontWeight.w700,
-              color: style.badgeTextColor ?? Colors.white,
+              color: textColor,
               height: 1.1,
             ),
       ),

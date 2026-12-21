@@ -49,7 +49,8 @@ class CollapsibleFloatingNavController {
   /// Default 80.
   final double collapseAfterPixels;
 
-  /// Minimum scroll delta in one update to count as a direction.
+  /// Accumulated scroll distance in one direction needed to
+  /// collapse or expand.
   /// Default 6.
   final double scrollDeltaThreshold;
 
@@ -70,7 +71,8 @@ class CollapsibleFloatingNavController {
   }
 
   final ValueNotifier<bool> _collapsed;
-  double _lastPixels = 0;
+  double? _lastPixels;
+  double _travel = 0;
 
   /// Whether the bar is currently collapsed.
   ValueNotifier<bool> get collapsed => _collapsed;
@@ -98,9 +100,31 @@ class CollapsibleFloatingNavController {
   bool handleScrollNotification(ScrollNotification notification) {
     if (notification is ScrollUpdateNotification &&
         notification.metrics.axis == Axis.vertical) {
-      handleScrollMetrics(notification.metrics);
+      _lastPixels = notification.metrics.pixels;
+      _apply(notification.metrics, notification.scrollDelta ?? 0);
     }
     return false;
+  }
+
+  void _apply(ScrollMetrics m, double rawDelta) {
+    if (!_enabled) return;
+    if (m.maxScrollExtent <= minScrollableExtent ||
+        m.pixels <= expandNearTopPixels) {
+      _travel = 0;
+      expand();
+      return;
+    }
+    double clamp(double v) =>
+        v.clamp(m.minScrollExtent, m.maxScrollExtent).toDouble();
+    final delta = clamp(m.pixels) - clamp(m.pixels - rawDelta);
+    if (delta == 0) return;
+    if ((delta > 0) != (_travel > 0)) _travel = 0;
+    _travel += delta;
+    if (_travel > scrollDeltaThreshold && m.pixels > collapseAfterPixels) {
+      collapse();
+    } else if (_travel < -scrollDeltaThreshold) {
+      expand();
+    }
   }
 
   /// Applies the collapse rules to raw scroll metrics.
@@ -108,30 +132,17 @@ class CollapsibleFloatingNavController {
   /// Useful when integrating with a [ScrollController] listener
   /// instead of notifications.
   void handleScrollMetrics(ScrollMetrics metrics) {
-    if (!_enabled) {
-      _lastPixels = metrics.pixels;
-      return;
-    }
-    final pixels = metrics.pixels;
-    final delta = pixels - _lastPixels;
-    _lastPixels = pixels;
-    final scrollable = metrics.maxScrollExtent > minScrollableExtent;
-    if (!scrollable || pixels <= expandNearTopPixels) {
-      expand();
-    } else if (delta > scrollDeltaThreshold &&
-        pixels > collapseAfterPixels &&
-        !_collapsed.value) {
-      collapse();
-    } else if (delta < -scrollDeltaThreshold && _collapsed.value) {
-      expand();
-    }
+    final last = _lastPixels;
+    _lastPixels = metrics.pixels;
+    _apply(metrics, last == null ? 0 : metrics.pixels - last);
   }
 
   /// Resets scroll tracking, for example when switching tabs.
   ///
   /// Optionally also expands the bar.
   void reset({bool expandBar = true}) {
-    _lastPixels = 0;
+    _lastPixels = null;
+    _travel = 0;
     if (expandBar) expand();
   }
 

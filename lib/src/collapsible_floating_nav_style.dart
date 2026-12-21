@@ -637,6 +637,11 @@ class CollapsibleFloatingNavStyle {
   /// Linearly interpolates between two styles for theme animation.
   ///
   /// Non-interpolatable fields switch at the midpoint.
+  static Color? _lerpColor(Color? a, Color? b, double t) {
+    if (a == null || b == null) return t < 0.5 ? a : b;
+    return Color.lerp(a, b, t);
+  }
+
   static CollapsibleFloatingNavStyle lerp(
     CollapsibleFloatingNavStyle? a,
     CollapsibleFloatingNavStyle? b,
@@ -650,11 +655,11 @@ class CollapsibleFloatingNavStyle {
     return CollapsibleFloatingNavStyle(
       height: lerpDouble(a.height, b.height),
       margin: lerpDouble(a.margin, b.margin),
-      backgroundColor: Color.lerp(a.backgroundColor, b.backgroundColor, t),
-      selectedColor: Color.lerp(a.selectedColor, b.selectedColor, t),
-      unselectedColor: Color.lerp(a.unselectedColor, b.unselectedColor, t),
-      indicatorColor: Color.lerp(a.indicatorColor, b.indicatorColor, t),
-      badgeColor: Color.lerp(a.badgeColor, b.badgeColor, t),
+      backgroundColor: _lerpColor(a.backgroundColor, b.backgroundColor, t),
+      selectedColor: _lerpColor(a.selectedColor, b.selectedColor, t),
+      unselectedColor: _lerpColor(a.unselectedColor, b.unselectedColor, t),
+      indicatorColor: _lerpColor(a.indicatorColor, b.indicatorColor, t),
+      badgeColor: _lerpColor(a.badgeColor, b.badgeColor, t),
       surfaceMode: t < 0.5 ? a.surfaceMode : b.surfaceMode,
       labelVisibility: t < 0.5 ? a.labelVisibility : b.labelVisibility,
     ).merge(t < 0.5 ? a : b);
