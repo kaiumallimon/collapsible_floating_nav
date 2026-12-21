@@ -389,7 +389,11 @@ class CollapsibleFloatingNav extends StatelessWidget {
               button: true,
               label: collapsedWithBack
                   ? (s.expandSemanticLabel ?? 'Expand navigation bar')
-                  : MaterialLocalizations.of(context).backButtonTooltip,
+                  : Localizations.of<MaterialLocalizations>(
+                          context,
+                          MaterialLocalizations,
+                        )?.backButtonTooltip ??
+                        'Back',
               child:
                   backButtonBuilder?.call(context, handleBackTap) ??
                   _CircularBackButton(

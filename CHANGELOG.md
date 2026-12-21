@@ -1,5 +1,9 @@
 ## 0.1.0
 
+- Safe inside legacy `package:flutter/material.dart` apps: the back
+  button label falls back to 'Back' when material_ui localizations are
+  absent. Theme colors must be passed through `style:` there.
+
 Initial release.
 
 - Floating pill bottom navigation bar with sliding selection indicator.
