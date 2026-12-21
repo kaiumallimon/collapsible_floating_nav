@@ -1,10 +1,10 @@
 
-name: floating_pill_nav_bar
+name: collapsible_floating_nav
 description: "A floating pill bottom navigation bar for Flutter with a sliding indicator, badges, detached back-button mode, and scroll-collapse to a circular button."
 version: 0.1.0
-homepage: https://github.com/kaiumallimon/floating_pill_nav_bar
-repository: https://github.com/kaiumallimon/floating_pill_nav_bar
-issue_tracker: https://github.com/kaiumallimon/floating_pill_nav_bar/issues
+homepage: https://github.com/kaiumallimon/collapsible_floating_nav
+repository: https://github.com/kaiumallimon/collapsible_floating_nav
+issue_tracker: https://github.com/kaiumallimon/collapsible_floating_nav/issues
 screenshots:
   - description: Light mode floating pill navigation bar
     path: screenshots/light.jpg

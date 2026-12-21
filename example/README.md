@@ -1,4 +1,4 @@
-# floating_pill_nav_bar example
+# collapsible_floating_nav example
 
 Live control panel for the package: dark mode, glass surface, fade
 gradient, scroll-collapse on/off, outer and selected-item borders with

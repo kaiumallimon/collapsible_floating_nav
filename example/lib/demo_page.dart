@@ -1,4 +1,4 @@
-import 'package:floating_pill_nav_bar/floating_pill_nav_bar.dart';
+import 'package:collapsible_floating_nav/collapsible_floating_nav.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 

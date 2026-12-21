@@ -1,4 +1,4 @@
-# floating_pill_nav_bar
+# collapsible_floating_nav
 
 A floating pill bottom navigation bar for Flutter with a sliding selection
 indicator, badges, a detached back-button mode for nested routes, and
@@ -52,13 +52,13 @@ third-party dependencies.
 
 ```yaml
 dependencies:
-  floating_pill_nav_bar: ^0.1.0
+  collapsible_floating_nav: ^0.1.0
 ```
 
 ## Quick start
 
 ```dart
-import 'package:floating_pill_nav_bar/floating_pill_nav_bar.dart';
+import 'package:collapsible_floating_nav/collapsible_floating_nav.dart';
 
 Scaffold(
   extendBody: true, // let content flow under the floating bar

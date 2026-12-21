@@ -1,4 +1,4 @@
-import 'package:floating_pill_nav_bar_example/app.dart';
+import 'package:collapsible_floating_nav_example/app.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

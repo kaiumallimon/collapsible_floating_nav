@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "com.example" "\0"
-            VALUE "FileDescription", "floating_pill_nav_bar_example" "\0"
+            VALUE "FileDescription", "collapsible_floating_nav_example" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "floating_pill_nav_bar_example" "\0"
+            VALUE "InternalName", "collapsible_floating_nav_example" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 com.example. All rights reserved." "\0"
-            VALUE "OriginalFilename", "floating_pill_nav_bar_example.exe" "\0"
-            VALUE "ProductName", "floating_pill_nav_bar_example" "\0"
+            VALUE "OriginalFilename", "collapsible_floating_nav_example.exe" "\0"
+            VALUE "ProductName", "collapsible_floating_nav_example" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

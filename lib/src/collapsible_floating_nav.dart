@@ -7,8 +7,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'floating_bottom_nav_item.dart';
-import 'floating_pill_nav_bar_style.dart';
-import 'floating_pill_nav_bar_theme.dart';
+import 'collapsible_floating_nav_style.dart';
+import 'collapsible_floating_nav_theme.dart';
 
 /// Builds a fully custom navigation item.
 typedef FloatingBottomNavItemBuilder = Widget Function(

@@ -4,7 +4,7 @@
 library;
 
 export 'src/floating_bottom_nav_item.dart';
-export 'src/floating_pill_nav_bar.dart';
-export 'src/floating_pill_nav_bar_controller.dart';
-export 'src/floating_pill_nav_bar_style.dart';
-export 'src/floating_pill_nav_bar_theme.dart';
+export 'src/collapsible_floating_nav.dart';
+export 'src/collapsible_floating_nav_controller.dart';
+export 'src/collapsible_floating_nav_style.dart';
+export 'src/collapsible_floating_nav_theme.dart';
