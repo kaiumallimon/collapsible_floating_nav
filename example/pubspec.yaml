@@ -33,7 +33,6 @@ dependencies:
   floating_bottom_navbar:
     path: ../
   fluentui_system_icons: ^1.1.273
-  google_fonts: ^9.0.0
   material_ui: ^1.1.0
 
   # The following adds the Cupertino Icons font to your application.

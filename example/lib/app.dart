@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import 'demo_page.dart';
 
@@ -40,10 +39,6 @@ class _ExampleAppState extends State<ExampleApp> {
     return ThemeData(
       colorScheme: scheme,
       useMaterial3: true,
-      scaffoldBackgroundColor: brightness == Brightness.dark
-          ? const Color(0xFF121212)
-          : const Color(0xFFF2F2F7),
-      fontFamily: GoogleFonts.inter().fontFamily,
       appBarTheme: const AppBarTheme(surfaceTintColor: Colors.transparent),
       cardTheme: const CardThemeData(surfaceTintColor: Colors.transparent),
     );

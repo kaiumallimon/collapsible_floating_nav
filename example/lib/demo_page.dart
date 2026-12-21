@@ -1,10 +1,6 @@
 import 'package:floating_bottom_navbar/floating_bottom_navbar.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
-
-import 'pages/home_page.dart';
-import 'pages/placeholder_page.dart';
 
 class DemoPage extends StatefulWidget {
   /// Creates the demo page.
@@ -90,51 +86,28 @@ class _DemoPageState extends State<DemoPage> {
 
     return Scaffold(
       extendBody: true,
-      appBar: AppBar(
-        title: Text(
-          'floating_bottom_navbar',
-          style: GoogleFonts.bricolageGrotesque(
-            fontSize: 20,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        actions: [
-          IconButton(
-            icon: const Icon(FluentIcons.person_24_regular),
-            tooltip: 'Preferences',
-            onPressed: () {},
-          ),
-        ],
-      ),
+      appBar: AppBar(title: const Text('floating_bottom_navbar')),
       body: NotificationListener<ScrollNotification>(
         onNotification: _controller.handleScrollNotification,
-        child: IndexedStack(
-          index: _index,
-          children: [
-            HomePage(controlPanel: _controlPanel(context)),
-            PlaceholderPage(
-              title: 'Doctors',
-              subtitle: 'Find and book a consultation',
-              icon: FluentIcons.stethoscope_24_regular,
-              itemTitle: (i) => 'Dr. Doctor $i',
-              itemSubtitle: (i) =>
-                  'Specialist · ★ 4.${i % 10} · ৳${500 + i * 50}',
-            ),
-            PlaceholderPage(
-              title: 'Medicines',
-              subtitle: 'Order medicine with home delivery',
-              icon: FluentIcons.pill_24_regular,
-              itemTitle: (i) => 'Medicine $i',
-              itemSubtitle: (i) => 'Tablet · ৳${80 + i * 35}',
-            ),
-            PlaceholderPage(
-              title: 'Messages',
-              subtitle: 'Chat with your doctors',
-              icon: FluentIcons.chat_24_regular,
-              itemTitle: (i) => 'Dr. Doctor $i',
-              itemSubtitle: (i) => 'Last message preview $i',
-            ),
-          ],
+        child: ListView.builder(
+          physics: const BouncingScrollPhysics(
+            parent: AlwaysScrollableScrollPhysics(),
+          ),
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 140),
+          itemCount: 31,
+          itemBuilder: (context, i) {
+            if (i == 0) return _controlPanel(context);
+            return Card(
+              child: ListTile(
+                leading: CircleAvatar(child: Text('$i')),
+                title: Text('${allItems[_index].label} item $i'),
+                subtitle: const Text(
+                  'Scroll down: the bar shrinks to a circle. '
+                  'Scroll up: it comes back.',
+                ),
+              ),
+            );
+          },
         ),
       ),
       bottomNavigationBar: ValueListenableBuilder<bool>(
