@@ -3,6 +3,8 @@ import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import 'theme.dart';
+
 /// Separate go_router example for floating_bottom_navbar.
 ///
 /// Run it with:
@@ -27,10 +29,8 @@ class GoRouterExampleApp extends StatelessWidget {
     return MaterialApp.router(
       title: 'floating_bottom_navbar go_router example',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF7C3AED)),
-        useMaterial3: true,
-      ),
+      theme: exampleTheme(Brightness.light),
+      darkTheme: exampleTheme(Brightness.dark),
       routerConfig: _router,
     );
   }

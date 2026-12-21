@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'demo_page.dart';
+import 'theme.dart';
 
 /// Example app demonstrating floating_bottom_navbar.
 class ExampleApp extends StatefulWidget {
@@ -20,8 +21,8 @@ class _ExampleAppState extends State<ExampleApp> {
       title: 'floating_bottom_navbar example',
       debugShowCheckedModeBanner: false,
       themeMode: _themeMode,
-      theme: _theme(Brightness.light),
-      darkTheme: _theme(Brightness.dark),
+      theme: exampleTheme(Brightness.light),
+      darkTheme: exampleTheme(Brightness.dark),
       home: DemoPage(
         isDark: _themeMode == ThemeMode.dark,
         onThemeChanged: (dark) => setState(
@@ -30,19 +31,4 @@ class _ExampleAppState extends State<ExampleApp> {
       ),
     );
   }
-
-  ThemeData _theme(Brightness brightness) {
-    final scheme = ColorScheme.fromSeed(
-      seedColor: const Color(0xFF7C3AED),
-      brightness: brightness,
-    ).copyWith(surfaceTint: Colors.transparent);
-    return ThemeData(
-      colorScheme: scheme,
-      useMaterial3: true,
-      appBarTheme: const AppBarTheme(surfaceTintColor: Colors.transparent),
-      cardTheme: const CardThemeData(surfaceTintColor: Colors.transparent),
-    );
-  }
 }
-
-/// Demo page with a control panel and scrollable content.
