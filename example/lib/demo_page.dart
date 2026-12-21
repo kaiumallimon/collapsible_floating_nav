@@ -340,7 +340,9 @@ class _DemoPageState extends State<DemoPage> {
             const SizedBox(height: 12),
             const Text('Navbar background'),
             const SizedBox(height: 6),
-            Row(
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
               children: [
                 for (final entry in <(String, Color?)>[
                   ('Default', null),
@@ -348,14 +350,11 @@ class _DemoPageState extends State<DemoPage> {
                   ('Black', Colors.black),
                   ('Accent tint', widget.accent.withValues(alpha: 0.15)),
                 ])
-                  Padding(
-                    padding: const EdgeInsets.only(right: 8),
-                    child: ChoiceChip(
-                      label: Text(entry.$1),
-                      selected: _barBackground == entry.$2,
-                      onSelected: (_) =>
-                          setState(() => _barBackground = entry.$2),
-                    ),
+                  ChoiceChip(
+                    label: Text(entry.$1),
+                    selected: _barBackground == entry.$2,
+                    onSelected: (_) =>
+                        setState(() => _barBackground = entry.$2),
                   ),
               ],
             ),
