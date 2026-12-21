@@ -269,7 +269,14 @@ class FloatingBottomNavbar extends StatelessWidget {
                   label: 'Expand navigation bar',
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
-                    onTap: onExpand,
+                    onTap: onExpand == null
+                        ? null
+                        : () {
+                            if (s.enableHaptics ?? false) {
+                              HapticFeedback.lightImpact();
+                            }
+                            onExpand!();
+                          },
                     child: Center(
                       child: collapsedBuilder?.call(context) ??
                           _collapsedContent(s, selectedColor),
@@ -311,13 +318,23 @@ class FloatingBottomNavbar extends StatelessWidget {
                   ? (s.backButtonGap ?? 10)
                   : 0,
             ),
-            child: backButtonBuilder?.call(context, onBack!) ??
+            child: backButtonBuilder?.call(context, () {
+                  if (s.enableHaptics ?? false) {
+                    HapticFeedback.lightImpact();
+                  }
+                  onBack!();
+                }) ??
                 _CircularBackButton(
                   style: s,
                   background: s.backButtonBackgroundColor ?? background,
                   iconColor: s.backButtonIconColor ?? colors.onSurface,
                   shadows: shadows,
-                  onTap: onBack!,
+                  onTap: () {
+                    if (s.enableHaptics ?? false) {
+                      HapticFeedback.lightImpact();
+                    }
+                    onBack!();
+                  },
                 ),
           );
 
