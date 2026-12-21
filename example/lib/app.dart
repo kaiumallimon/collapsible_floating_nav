@@ -20,23 +20,27 @@ class _ExampleAppState extends State<ExampleApp> {
       title: 'floating_bottom_navbar example',
       debugShowCheckedModeBanner: false,
       themeMode: _themeMode,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF7C3AED)),
-        useMaterial3: true,
-      ),
-      darkTheme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF7C3AED),
-          brightness: Brightness.dark,
-        ),
-        useMaterial3: true,
-      ),
+      theme: _theme(Brightness.light),
+      darkTheme: _theme(Brightness.dark),
       home: DemoPage(
         isDark: _themeMode == ThemeMode.dark,
         onThemeChanged: (dark) => setState(
           () => _themeMode = dark ? ThemeMode.dark : ThemeMode.light,
         ),
       ),
+    );
+  }
+
+  ThemeData _theme(Brightness brightness) {
+    final scheme = ColorScheme.fromSeed(
+      seedColor: const Color(0xFF7C3AED),
+      brightness: brightness,
+    ).copyWith(surfaceTint: Colors.transparent);
+    return ThemeData(
+      colorScheme: scheme,
+      useMaterial3: true,
+      appBarTheme: const AppBarTheme(surfaceTintColor: Colors.transparent),
+      cardTheme: const CardThemeData(surfaceTintColor: Colors.transparent),
     );
   }
 }
