@@ -63,14 +63,14 @@ import 'package:collapsible_floating_nav/collapsible_floating_nav.dart';
 Scaffold(
   extendBody: true, // let content flow under the floating bar
   body: pages[_index],
-  bottomNavigationBar: FloatingBottomNavbar(
+  bottomNavigationBar: CollapsibleFloatingNav(
     selectedIndex: _index,
     onDestinationSelected: (i) => setState(() => _index = i),
     items: const [
-      FloatingBottomNavItem(icon: Icons.home_outlined, selectedIcon: Icons.home, label: 'Home'),
-      FloatingBottomNavItem(icon: Icons.search, label: 'Search'),
-      FloatingBottomNavItem(icon: Icons.notifications_outlined, selectedIcon: Icons.notifications, label: 'Alerts', badgeCount: 3),
-      FloatingBottomNavItem(icon: Icons.person_outline, selectedIcon: Icons.person, label: 'Profile'),
+      CollapsibleFloatingNavItem(icon: Icons.home_outlined, selectedIcon: Icons.home, label: 'Home'),
+      CollapsibleFloatingNavItem(icon: Icons.search, label: 'Search'),
+      CollapsibleFloatingNavItem(icon: Icons.notifications_outlined, selectedIcon: Icons.notifications, label: 'Alerts', badgeCount: 3),
+      CollapsibleFloatingNavItem(icon: Icons.person_outline, selectedIcon: Icons.person, label: 'Profile'),
     ],
   ),
 )
@@ -84,7 +84,7 @@ you can copy one piece at a time.
 Wire the controller to your scrollable and pass its state to the bar:
 
 ```dart
-final _controller = FloatingBottomNavbarController();
+final _controller = CollapsibleFloatingNavController();
 
 // in build:
 NotificationListener<ScrollNotification>(
@@ -95,7 +95,7 @@ NotificationListener<ScrollNotification>(
 // the bar:
 ValueListenableBuilder<bool>(
   valueListenable: _controller.collapsed,
-  builder: (context, collapsed, _) => FloatingBottomNavbar(
+  builder: (context, collapsed, _) => CollapsibleFloatingNav(
     collapsed: collapsed,
     onExpand: _controller.expand,
     // items, selectedIndex, onDestinationSelected...
@@ -106,14 +106,14 @@ ValueListenableBuilder<bool>(
 Turn collapse off or on anytime:
 
 ```dart
-final controller = FloatingBottomNavbarController(enabled: false);
+final controller = CollapsibleFloatingNavController(enabled: false);
 controller.enabled = true;  // later, live
 ```
 
 Tune when it collapses:
 
 ```dart
-FloatingBottomNavbarController(
+CollapsibleFloatingNavController(
   minScrollableExtent: 120,  // short pages never collapse
   collapseAfterPixels: 80,   // only after scrolling this far
   scrollDeltaThreshold: 6,   // ignore tiny scroll movements
@@ -131,7 +131,7 @@ nested route, remove the current branch item and pass
 `selectedIndex: null`:
 
 ```dart
-FloatingBottomNavbar(
+CollapsibleFloatingNav(
   items: visibleItems,       // current branch item removed
   selectedIndex: null,       // no indicator on nested routes
   onBack: () => context.pop(),
@@ -153,13 +153,13 @@ flutter run -t lib/go_router_example.dart
 
 ## Quick customization recipes
 
-Each recipe is a small `FloatingBottomNavbarStyle` you pass as `style:`.
+Each recipe is a small `CollapsibleFloatingNavStyle` you pass as `style:`.
 Combine any of them.
 
 ### Colors
 
 ```dart
-style: const FloatingBottomNavbarStyle(
+style: const CollapsibleFloatingNavStyle(
   selectedColor: Color(0xFF7C3AED),
   unselectedColor: Colors.grey,
   backgroundColor: Colors.black,
@@ -169,8 +169,8 @@ style: const FloatingBottomNavbarStyle(
 ### Glass (frosted blur) or translucent
 
 ```dart
-style: const FloatingBottomNavbarStyle(
-  surfaceMode: FloatingNavSurfaceMode.glass,
+style: const CollapsibleFloatingNavStyle(
+  surfaceMode: CollapsibleFloatingNavSurfaceMode.glass,
   backgroundOpacity: 0.72,
   blurSigma: 18,
 )
@@ -182,7 +182,7 @@ the bar, which costs GPU time on low-end devices.
 ### Borders: color, thickness, opacity
 
 ```dart
-style: const FloatingBottomNavbarStyle(
+style: const CollapsibleFloatingNavStyle(
   borderColor: Colors.purple,       // outer pill border
   borderWidth: 1.2,
   borderOpacity: 0.45,
@@ -199,7 +199,7 @@ For full control pass a `BoxBorder` to `border` or `indicatorBorder`.
 ### Fade gradient behind the bar
 
 ```dart
-style: const FloatingBottomNavbarStyle(
+style: const CollapsibleFloatingNavStyle(
   showFadeGradient: true,   // false = content shows through fully
   fadeHeight: 40,           // extend the fade above the bar
   fadeColor: Colors.white,  // defaults to scaffold background
@@ -209,15 +209,15 @@ style: const FloatingBottomNavbarStyle(
 ### Labels: always, selected only, or never
 
 ```dart
-style: const FloatingBottomNavbarStyle(
-  labelVisibility: FloatingNavLabelVisibility.selectedOnly,
+style: const CollapsibleFloatingNavStyle(
+  labelVisibility: CollapsibleFloatingNavLabelVisibility.selectedOnly,
 )
 ```
 
 ### Size and spacing
 
 ```dart
-style: const FloatingBottomNavbarStyle(
+style: const CollapsibleFloatingNavStyle(
   height: 64,
   margin: 16,          // side margin
   maxWidth: 420,       // cap width on tablets/web, centered
@@ -230,7 +230,7 @@ style: const FloatingBottomNavbarStyle(
 ### Indicator
 
 ```dart
-style: const FloatingBottomNavbarStyle(
+style: const CollapsibleFloatingNavStyle(
   indicatorColor: Color(0x1F7C3AED),
   indicatorGradient: LinearGradient(colors: [Colors.purple, Colors.blue]),
   indicatorAnimationDuration: Duration(milliseconds: 300),
@@ -243,13 +243,13 @@ Hide it with `showIndicator: false`.
 ### Badges
 
 ```dart
-FloatingBottomNavItem(icon: Icons.chat, label: 'Chat', badgeCount: 120) // shows 99+
-FloatingBottomNavItem(icon: Icons.chat, label: 'Chat', badgeText: 'NEW')
-FloatingBottomNavItem(icon: Icons.chat, label: 'Chat', showBadgeDot: true)
+CollapsibleFloatingNavItem(icon: Icons.chat, label: 'Chat', badgeCount: 120) // shows 99+
+CollapsibleFloatingNavItem(icon: Icons.chat, label: 'Chat', badgeText: 'NEW')
+CollapsibleFloatingNavItem(icon: Icons.chat, label: 'Chat', showBadgeDot: true)
 ```
 
 ```dart
-style: const FloatingBottomNavbarStyle(
+style: const CollapsibleFloatingNavStyle(
   badgeColor: Colors.red,
   badgeTextColor: Colors.white,
   badgeMaxCount: 99,
@@ -259,7 +259,7 @@ style: const FloatingBottomNavbarStyle(
 ### Haptics
 
 ```dart
-style: const FloatingBottomNavbarStyle(enableHaptics: true)
+style: const CollapsibleFloatingNavStyle(enableHaptics: true)
 ```
 
 Fires on item tap, back button, and collapsed expand. Off by default.
@@ -267,7 +267,7 @@ Fires on item tap, back button, and collapsed expand. Off by default.
 ### Collapsed button
 
 ```dart
-style: const FloatingBottomNavbarStyle(
+style: const CollapsibleFloatingNavStyle(
   collapsedSize: 64,
   collapsedIcon: Icons.home,
   collapsedIconSize: 24,
@@ -278,18 +278,18 @@ style: const FloatingBottomNavbarStyle(
 ### Back button
 
 ```dart
-style: const FloatingBottomNavbarStyle(
+style: const CollapsibleFloatingNavStyle(
   backButtonSize: 60,
   backIcon: Icons.chevron_left,
   backButtonGap: 10,
-  backButtonPosition: FloatingNavBackButtonPosition.leading, // or trailing
+  backButtonPosition: CollapsibleFloatingNavBackButtonPosition.leading, // or trailing
 )
 ```
 
 ### Shadows
 
 ```dart
-style: const FloatingBottomNavbarStyle(
+style: const CollapsibleFloatingNavStyle(
   shadows: [BoxShadow(color: Color(0x14000000), blurRadius: 24, offset: Offset(0, 8))],
 )
 ```
@@ -299,7 +299,7 @@ style: const FloatingBottomNavbarStyle(
 Any widget instead of an icon, with a different selected variant:
 
 ```dart
-FloatingBottomNavItem(
+CollapsibleFloatingNavItem(
   child: CircleAvatar(radius: 11, backgroundImage: NetworkImage(url)),
   selectedChild: CircleAvatar(radius: 12, backgroundImage: NetworkImage(url)),
   label: 'Profile',
@@ -319,8 +319,8 @@ passed to the widget overrides it field by field.
 MaterialApp(
   theme: ThemeData(
     extensions: const [
-      FloatingBottomNavbarTheme(
-        style: FloatingBottomNavbarStyle(selectedColor: Color(0xFF7C3AED)),
+      CollapsibleFloatingNavTheme(
+        style: CollapsibleFloatingNavStyle(selectedColor: Color(0xFF7C3AED)),
       ),
     ],
   ),
@@ -332,7 +332,7 @@ MaterialApp(
 Replace any piece completely:
 
 ```dart
-FloatingBottomNavbar(
+CollapsibleFloatingNav(
   itemBuilder: (context, item, selected) => MyItem(item, selected),
   badgeBuilder: (context, item) => MyBadge(item.badgeCount),
   collapsedBuilder: (context) => const Icon(Icons.menu),

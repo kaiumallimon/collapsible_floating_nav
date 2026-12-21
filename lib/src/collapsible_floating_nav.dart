@@ -6,30 +6,30 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import 'floating_bottom_nav_item.dart';
+import 'collapsible_floating_nav_item.dart';
 import 'collapsible_floating_nav_style.dart';
 import 'collapsible_floating_nav_theme.dart';
 
 /// Builds a fully custom navigation item.
-typedef FloatingBottomNavItemBuilder = Widget Function(
+typedef CollapsibleFloatingNavItemBuilder = Widget Function(
   BuildContext context,
-  FloatingBottomNavItem item,
+  CollapsibleFloatingNavItem item,
   bool isSelected,
 );
 
 /// Builds a fully custom badge for an item.
-typedef FloatingBottomNavBadgeBuilder = Widget Function(
+typedef CollapsibleFloatingNavBadgeBuilder = Widget Function(
   BuildContext context,
-  FloatingBottomNavItem item,
+  CollapsibleFloatingNavItem item,
 );
 
 /// Builds the collapsed-state content.
-typedef FloatingBottomNavCollapsedBuilder = Widget Function(
+typedef CollapsibleFloatingNavCollapsedBuilder = Widget Function(
   BuildContext context,
 );
 
 /// Builds a fully custom detached back button.
-typedef FloatingBottomNavBackButtonBuilder = Widget Function(
+typedef CollapsibleFloatingNavBackButtonBuilder = Widget Function(
   BuildContext context,
   VoidCallback onTap,
 );
@@ -49,20 +49,20 @@ typedef FloatingBottomNavBackButtonBuilder = Widget Function(
 /// Scaffold(
 ///   extendBody: true,
 ///   body: pages[_index],
-///   bottomNavigationBar: FloatingBottomNavbar(
+///   bottomNavigationBar: CollapsibleFloatingNav(
 ///     selectedIndex: _index,
 ///     onDestinationSelected: (i) => setState(() => _index = i),
 ///     items: const [
-///       FloatingBottomNavItem(icon: Icons.home_outlined,
+///       CollapsibleFloatingNavItem(icon: Icons.home_outlined,
 ///           selectedIcon: Icons.home, label: 'Home'),
-///       FloatingBottomNavItem(icon: Icons.search, label: 'Search'),
+///       CollapsibleFloatingNavItem(icon: Icons.search, label: 'Search'),
 ///     ],
 ///   ),
 /// )
 /// ```
-class FloatingBottomNavbar extends StatelessWidget {
+class CollapsibleFloatingNav extends StatelessWidget {
   /// Creates a floating bottom navigation bar.
-  const FloatingBottomNavbar({
+  const CollapsibleFloatingNav({
     super.key,
     required this.items,
     required this.selectedIndex,
@@ -83,7 +83,7 @@ class FloatingBottomNavbar extends StatelessWidget {
         );
 
   /// The destinations shown in the bar.
-  final List<FloatingBottomNavItem> items;
+  final List<CollapsibleFloatingNavItem> items;
 
   /// Index of the selected item, or null for no selection.
   ///
@@ -102,8 +102,8 @@ class FloatingBottomNavbar extends StatelessWidget {
   final ValueChanged<int>? onReselect;
 
   /// Visual customization. Unset fields fall back to the ambient
-  /// [FloatingBottomNavbarTheme], then to Material theme defaults.
-  final FloatingBottomNavbarStyle? style;
+  /// [CollapsibleFloatingNavTheme], then to Material theme defaults.
+  final CollapsibleFloatingNavStyle? style;
 
   /// Whether the bar is shrunk to a single circular button.
   final bool collapsed;
@@ -116,24 +116,24 @@ class FloatingBottomNavbar extends StatelessWidget {
   final VoidCallback? onBack;
 
   /// Optional builder for fully custom items.
-  final FloatingBottomNavItemBuilder? itemBuilder;
+  final CollapsibleFloatingNavItemBuilder? itemBuilder;
 
   /// Optional builder for fully custom badges.
-  final FloatingBottomNavBadgeBuilder? badgeBuilder;
+  final CollapsibleFloatingNavBadgeBuilder? badgeBuilder;
 
   /// Optional builder for custom collapsed-state content.
-  final FloatingBottomNavCollapsedBuilder? collapsedBuilder;
+  final CollapsibleFloatingNavCollapsedBuilder? collapsedBuilder;
 
   /// Optional builder for a fully custom back button.
-  final FloatingBottomNavBackButtonBuilder? backButtonBuilder;
+  final CollapsibleFloatingNavBackButtonBuilder? backButtonBuilder;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final isDark = theme.brightness == Brightness.dark;
-    final s = (style ?? const FloatingBottomNavbarStyle()).merge(
-      theme.extension<FloatingBottomNavbarTheme>()?.style,
+    final s = (style ?? const CollapsibleFloatingNavStyle()).merge(
+      theme.extension<CollapsibleFloatingNavTheme>()?.style,
     );
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
     Duration dur(Duration d) => reduceMotion ? Duration.zero : d;
@@ -145,13 +145,15 @@ class FloatingBottomNavbar extends StatelessWidget {
     final unselectedColor = s.unselectedColor ?? colors.onSurfaceVariant;
     final baseBackground = s.backgroundColor ??
         (isDark ? colors.surfaceContainerLow : Colors.white);
-    final surfaceMode = s.surfaceMode ?? FloatingNavSurfaceMode.solid;
+    final surfaceMode =
+        s.surfaceMode ?? CollapsibleFloatingNavSurfaceMode.solid;
     final background = switch (surfaceMode) {
-      FloatingNavSurfaceMode.solid => baseBackground,
-      FloatingNavSurfaceMode.glass => baseBackground.withValues(
+      CollapsibleFloatingNavSurfaceMode.solid => baseBackground,
+      CollapsibleFloatingNavSurfaceMode.glass => baseBackground.withValues(
           alpha: s.backgroundOpacity ?? 0.55,
         ),
-      FloatingNavSurfaceMode.translucent => baseBackground.withValues(
+      CollapsibleFloatingNavSurfaceMode.translucent =>
+        baseBackground.withValues(
           alpha: s.backgroundOpacity ?? 0.92,
         ),
     };
@@ -321,7 +323,7 @@ class FloatingBottomNavbar extends StatelessWidget {
       ),
     );
 
-    if (surfaceMode == FloatingNavSurfaceMode.glass) {
+    if (surfaceMode == CollapsibleFloatingNavSurfaceMode.glass) {
       final sigma = s.blurSigma ?? 18;
       pillContent = ClipRRect(
         borderRadius: radius,
@@ -358,13 +360,13 @@ class FloatingBottomNavbar extends StatelessWidget {
             curve: s.collapseCurve ?? Curves.easeOutCubic,
             padding: EdgeInsetsDirectional.only(
               end: (s.backButtonPosition ??
-                          FloatingNavBackButtonPosition.leading) ==
-                      FloatingNavBackButtonPosition.leading
+                          CollapsibleFloatingNavBackButtonPosition.leading) ==
+                      CollapsibleFloatingNavBackButtonPosition.leading
                   ? (collapsedWithBack ? 0 : (s.backButtonGap ?? 10))
                   : 0,
               start: (s.backButtonPosition ??
-                          FloatingNavBackButtonPosition.leading) ==
-                      FloatingNavBackButtonPosition.trailing
+                          CollapsibleFloatingNavBackButtonPosition.leading) ==
+                      CollapsibleFloatingNavBackButtonPosition.trailing
                   ? (collapsedWithBack ? 0 : (s.backButtonGap ?? 10))
                   : 0,
             ),
@@ -384,9 +386,9 @@ class FloatingBottomNavbar extends StatelessWidget {
       child: backButton,
     );
 
-    final backAtStart =
-        (s.backButtonPosition ?? FloatingNavBackButtonPosition.leading) ==
-            FloatingNavBackButtonPosition.leading;
+    final backAtStart = (s.backButtonPosition ??
+            CollapsibleFloatingNavBackButtonPosition.leading) ==
+        CollapsibleFloatingNavBackButtonPosition.leading;
 
     final showFade = s.showFadeGradient ?? true;
     final fadeExtent = (s.topPadding ?? 14) + (s.fadeHeight ?? 0);
@@ -418,7 +420,9 @@ class FloatingBottomNavbar extends StatelessWidget {
                       fadeColor.withValues(
                         alpha: showFade
                             ? alpha *
-                                (surfaceMode == FloatingNavSurfaceMode.solid ||
+                                (surfaceMode ==
+                                            CollapsibleFloatingNavSurfaceMode
+                                                .solid ||
                                         s.fadeAlphas != null
                                     ? 1
                                     : 0.35)
@@ -514,7 +518,7 @@ class FloatingBottomNavbar extends StatelessWidget {
     );
   }
 
-  Widget _collapsedContent(FloatingBottomNavbarStyle s, Color selectedColor) {
+  Widget _collapsedContent(CollapsibleFloatingNavStyle s, Color selectedColor) {
     final first = items.first;
     final custom = first.selectedChild ?? first.child;
     if (s.collapsedIcon == null && custom != null) return custom;
@@ -535,7 +539,7 @@ class _CircularBackButton extends StatelessWidget {
     required this.onTap,
   });
 
-  final FloatingBottomNavbarStyle style;
+  final CollapsibleFloatingNavStyle style;
   final Color background;
   final Color iconColor;
   final List<BoxShadow> shadows;
@@ -610,15 +614,15 @@ class _NavPillItem extends StatelessWidget {
     this.badgeBuilder,
   });
 
-  final FloatingBottomNavItem item;
+  final CollapsibleFloatingNavItem item;
   final bool isSelected;
-  final FloatingBottomNavbarStyle style;
+  final CollapsibleFloatingNavStyle style;
   final Color selectedColor;
   final Color unselectedColor;
   final bool reduceMotion;
   final VoidCallback? onTap;
-  final FloatingBottomNavItemBuilder? itemBuilder;
-  final FloatingBottomNavBadgeBuilder? badgeBuilder;
+  final CollapsibleFloatingNavItemBuilder? itemBuilder;
+  final CollapsibleFloatingNavBadgeBuilder? badgeBuilder;
 
   @override
   Widget build(BuildContext context) {
@@ -631,11 +635,11 @@ class _NavPillItem extends StatelessWidget {
     final baseStyle = Theme.of(context).textTheme.labelSmall ??
         const TextStyle(fontSize: 10.5);
     final labelVisibility =
-        s.labelVisibility ?? FloatingNavLabelVisibility.always;
+        s.labelVisibility ?? CollapsibleFloatingNavLabelVisibility.always;
     final showLabel = switch (labelVisibility) {
-      FloatingNavLabelVisibility.always => true,
-      FloatingNavLabelVisibility.selectedOnly => isSelected,
-      FloatingNavLabelVisibility.never => false,
+      CollapsibleFloatingNavLabelVisibility.always => true,
+      CollapsibleFloatingNavLabelVisibility.selectedOnly => isSelected,
+      CollapsibleFloatingNavLabelVisibility.never => false,
     };
 
     final badgeText = (item.badgeText != null && item.badgeText!.isNotEmpty)
@@ -749,7 +753,7 @@ class _Badge extends StatelessWidget {
   const _Badge({required this.text, required this.style, required this.color});
 
   final String? text;
-  final FloatingBottomNavbarStyle style;
+  final CollapsibleFloatingNavStyle style;
   final Color color;
 
   @override

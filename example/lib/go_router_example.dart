@@ -109,26 +109,26 @@ class _ShellPage extends StatefulWidget {
 }
 
 class _ShellPageState extends State<_ShellPage> {
-  final _controller = FloatingBottomNavbarController();
+  final _controller = CollapsibleFloatingNavController();
 
   static const _items = [
-    FloatingBottomNavItem(
+    CollapsibleFloatingNavItem(
       icon: FluentIcons.home_24_regular,
       selectedIcon: FluentIcons.home_24_filled,
       label: 'Home',
     ),
-    FloatingBottomNavItem(
+    CollapsibleFloatingNavItem(
       icon: FluentIcons.search_24_regular,
       selectedIcon: FluentIcons.search_24_filled,
       label: 'Search',
     ),
-    FloatingBottomNavItem(
+    CollapsibleFloatingNavItem(
       icon: FluentIcons.alert_24_regular,
       selectedIcon: FluentIcons.alert_24_filled,
       label: 'Notifications',
       badgeCount: 3,
     ),
-    FloatingBottomNavItem(
+    CollapsibleFloatingNavItem(
       icon: FluentIcons.person_24_regular,
       selectedIcon: FluentIcons.person_24_filled,
       label: 'Profile',
@@ -168,7 +168,7 @@ class _ShellPageState extends State<_ShellPage> {
       bottomNavigationBar: ValueListenableBuilder<bool>(
         valueListenable: _controller.collapsed,
         builder: (context, collapsed, _) {
-          return FloatingBottomNavbar(
+          return CollapsibleFloatingNav(
             items: [for (final i in visibleIndices) _items[i]],
             selectedIndex: nested ? null : branch,
             collapsed: collapsed,
@@ -183,7 +183,7 @@ class _ShellPageState extends State<_ShellPage> {
               );
               _controller.reset();
             },
-            style: const FloatingBottomNavbarStyle(enableHaptics: true),
+            style: const CollapsibleFloatingNavStyle(enableHaptics: true),
           );
         },
       ),

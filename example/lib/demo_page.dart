@@ -29,7 +29,7 @@ class DemoPage extends StatefulWidget {
 }
 
 class _DemoPageState extends State<DemoPage> {
-  final _controller = FloatingBottomNavbarController();
+  final _controller = CollapsibleFloatingNavController();
   int _index = 0;
   int _badge = 3;
   bool _glass = false;
@@ -44,7 +44,8 @@ class _DemoPageState extends State<DemoPage> {
   double _borderOpacity = 0.45;
   double _selectedBorderThickness = 1.2;
   double _selectedBorderOpacity = 1;
-  FloatingNavLabelVisibility _labels = FloatingNavLabelVisibility.always;
+  CollapsibleFloatingNavLabelVisibility _labels =
+      CollapsibleFloatingNavLabelVisibility.always;
 
   static const _accents = [
     Color(0xFF7C3AED),
@@ -54,29 +55,29 @@ class _DemoPageState extends State<DemoPage> {
     Color(0xFFF97316),
   ];
 
-  List<FloatingBottomNavItem> get _items => [
-    const FloatingBottomNavItem(
+  List<CollapsibleFloatingNavItem> get _items => [
+    const CollapsibleFloatingNavItem(
       icon: FluentIcons.home_24_regular,
       selectedIcon: FluentIcons.home_24_filled,
       label: 'Home',
     ),
-    const FloatingBottomNavItem(
+    const CollapsibleFloatingNavItem(
       icon: FluentIcons.search_24_regular,
       selectedIcon: FluentIcons.search_24_filled,
       label: 'Search',
     ),
-    FloatingBottomNavItem(
+    CollapsibleFloatingNavItem(
       icon: FluentIcons.alert_24_regular,
       selectedIcon: FluentIcons.alert_24_filled,
       label: 'Notifications',
       badgeCount: _badge,
     ),
-    const FloatingBottomNavItem(
+    const CollapsibleFloatingNavItem(
       icon: FluentIcons.person_24_regular,
       selectedIcon: FluentIcons.person_24_filled,
       label: 'Profile',
     ),
-    const FloatingBottomNavItem(
+    const CollapsibleFloatingNavItem(
       icon: FluentIcons.heart_24_regular,
       selectedIcon: FluentIcons.heart_24_filled,
       label: 'Favorites',
@@ -134,7 +135,7 @@ class _DemoPageState extends State<DemoPage> {
       bottomNavigationBar: ValueListenableBuilder<bool>(
         valueListenable: _controller.collapsed,
         builder: (context, collapsed, _) {
-          return FloatingBottomNavbar(
+          return CollapsibleFloatingNav(
             items: visibleItems,
             selectedIndex: _nested ? null : _index,
             collapsed: collapsed,
@@ -147,12 +148,12 @@ class _DemoPageState extends State<DemoPage> {
               });
               _controller.reset();
             },
-            style: FloatingBottomNavbarStyle(
+            style: CollapsibleFloatingNavStyle(
               selectedColor: widget.accent,
               backgroundColor: _barBackground,
               surfaceMode: _glass
-                  ? FloatingNavSurfaceMode.glass
-                  : FloatingNavSurfaceMode.solid,
+                  ? CollapsibleFloatingNavSurfaceMode.glass
+                  : CollapsibleFloatingNavSurfaceMode.solid,
               labelVisibility: _labels,
               showFadeGradient: _fade,
               fadeHeight: _fadeHeight,
@@ -299,18 +300,18 @@ class _DemoPageState extends State<DemoPage> {
             const SizedBox(height: 8),
             const Text('Labels'),
             const SizedBox(height: 6),
-            SegmentedButton<FloatingNavLabelVisibility>(
+            SegmentedButton<CollapsibleFloatingNavLabelVisibility>(
               segments: const [
                 ButtonSegment(
-                  value: FloatingNavLabelVisibility.always,
+                  value: CollapsibleFloatingNavLabelVisibility.always,
                   label: Text('Always'),
                 ),
                 ButtonSegment(
-                  value: FloatingNavLabelVisibility.selectedOnly,
+                  value: CollapsibleFloatingNavLabelVisibility.selectedOnly,
                   label: Text('Selected'),
                 ),
                 ButtonSegment(
-                  value: FloatingNavLabelVisibility.never,
+                  value: CollapsibleFloatingNavLabelVisibility.never,
                   label: Text('Never'),
                 ),
               ],

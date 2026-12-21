@@ -13,20 +13,21 @@ Widget _app(Widget bar) {
 }
 
 const _items = [
-  FloatingBottomNavItem(
+  CollapsibleFloatingNavItem(
     icon: Icons.home_outlined,
     selectedIcon: Icons.home,
     label: 'Home',
   ),
-  FloatingBottomNavItem(icon: Icons.search, label: 'Search', badgeCount: 120),
-  FloatingBottomNavItem(icon: Icons.person_outline, label: 'Profile'),
+  CollapsibleFloatingNavItem(
+      icon: Icons.search, label: 'Search', badgeCount: 120),
+  CollapsibleFloatingNavItem(icon: Icons.person_outline, label: 'Profile'),
 ];
 
 void main() {
   testWidgets('renders items and capped badge', (tester) async {
     await tester.pumpWidget(
       _app(
-        FloatingBottomNavbar(
+        CollapsibleFloatingNav(
           items: _items,
           selectedIndex: 0,
           onDestinationSelected: (_) {},
@@ -42,7 +43,7 @@ void main() {
     int? tapped;
     await tester.pumpWidget(
       _app(
-        FloatingBottomNavbar(
+        CollapsibleFloatingNav(
           items: _items,
           selectedIndex: 0,
           onDestinationSelected: (i) => tapped = i,
@@ -58,7 +59,7 @@ void main() {
     int? tapped;
     await tester.pumpWidget(
       _app(
-        FloatingBottomNavbar(
+        CollapsibleFloatingNav(
           items: _items,
           selectedIndex: 0,
           collapsed: true,
@@ -76,7 +77,7 @@ void main() {
     var backed = false;
     await tester.pumpWidget(
       _app(
-        FloatingBottomNavbar(
+        CollapsibleFloatingNav(
           items: _items,
           selectedIndex: null,
           onBack: () => backed = true,
@@ -92,22 +93,22 @@ void main() {
       (tester) async {
     await tester.pumpWidget(
       _app(
-        FloatingBottomNavbar(
+        CollapsibleFloatingNav(
           items: _items,
           selectedIndex: 0,
           onDestinationSelected: (_) {},
         ),
       ),
     );
-    final size = tester.getSize(find.byType(FloatingBottomNavbar));
-    final bottom = tester.getBottomLeft(find.byType(FloatingBottomNavbar)).dy;
+    final size = tester.getSize(find.byType(CollapsibleFloatingNav));
+    final bottom = tester.getBottomLeft(find.byType(CollapsibleFloatingNav)).dy;
     expect(size.height, lessThan(150));
     expect(bottom, closeTo(600, 1));
   });
 
   testWidgets('toggling back button does not overflow', (tester) async {
     Widget bar(bool nested) => _app(
-          FloatingBottomNavbar(
+          CollapsibleFloatingNav(
             items: _items,
             selectedIndex: nested ? null : 0,
             onBack: nested ? () {} : null,
@@ -131,7 +132,7 @@ void main() {
     var expanded = false;
     await tester.pumpWidget(
       _app(
-        FloatingBottomNavbar(
+        CollapsibleFloatingNav(
           items: _items,
           selectedIndex: null,
           collapsed: true,
@@ -154,10 +155,11 @@ void main() {
 
   test('more than 5 items is rejected', () {
     expect(
-      () => FloatingBottomNavbar(
+      () => CollapsibleFloatingNav(
         items: List.generate(
           6,
-          (i) => FloatingBottomNavItem(icon: Icons.circle, label: 'Item $i'),
+          (i) =>
+              CollapsibleFloatingNavItem(icon: Icons.circle, label: 'Item $i'),
         ),
         selectedIndex: 0,
         onDestinationSelected: (_) {},

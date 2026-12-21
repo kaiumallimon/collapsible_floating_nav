@@ -3,19 +3,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _items = [
-  FloatingBottomNavItem(
+  CollapsibleFloatingNavItem(
     icon: Icons.home_outlined,
     selectedIcon: Icons.home,
     label: 'Home',
   ),
-  FloatingBottomNavItem(icon: Icons.search, label: 'Search'),
-  FloatingBottomNavItem(
+  CollapsibleFloatingNavItem(icon: Icons.search, label: 'Search'),
+  CollapsibleFloatingNavItem(
     icon: Icons.notifications_outlined,
     selectedIcon: Icons.notifications,
     label: 'Alerts',
     badgeCount: 3,
   ),
-  FloatingBottomNavItem(
+  CollapsibleFloatingNavItem(
     icon: Icons.person_outline,
     selectedIcon: Icons.person,
     label: 'Profile',
@@ -26,7 +26,7 @@ Widget _scene({
   required Brightness brightness,
   bool collapsed = false,
   bool nested = false,
-  FloatingBottomNavbarStyle? style,
+  CollapsibleFloatingNavStyle? style,
 }) {
   return MaterialApp(
     debugShowCheckedModeBanner: false,
@@ -47,7 +47,7 @@ Widget _scene({
           child: ListTile(title: Text('Item $i')),
         ),
       ),
-      bottomNavigationBar: FloatingBottomNavbar(
+      bottomNavigationBar: CollapsibleFloatingNav(
         items: nested ? _items.sublist(1) : _items,
         selectedIndex: nested ? null : 0,
         collapsed: collapsed,
@@ -55,7 +55,7 @@ Widget _scene({
         onBack: nested ? () {} : null,
         onDestinationSelected: (_) {},
         style: style ??
-            const FloatingBottomNavbarStyle(
+            const CollapsibleFloatingNavStyle(
               selectedColor: Color(0xFF7C3AED),
             ),
       ),
@@ -115,9 +115,9 @@ void main() {
       tester,
       _scene(
         brightness: Brightness.light,
-        style: const FloatingBottomNavbarStyle(
+        style: const CollapsibleFloatingNavStyle(
           selectedColor: Color(0xFF7C3AED),
-          surfaceMode: FloatingNavSurfaceMode.glass,
+          surfaceMode: CollapsibleFloatingNavSurfaceMode.glass,
         ),
       ),
     );

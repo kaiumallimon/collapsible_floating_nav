@@ -1,13 +1,13 @@
 import 'package:flutter/widgets.dart';
 
-/// A single destination in a `FloatingBottomNavbar`.
-class FloatingBottomNavItem {
+/// A single destination in a `CollapsibleFloatingNav`.
+class CollapsibleFloatingNavItem {
   /// Creates a navigation item.
   ///
   /// Provide [icon] (and optionally [selectedIcon]) for a standard icon tab,
   /// or [child] (and optionally [selectedChild]) for fully custom content
   /// such as an avatar or image.
-  const FloatingBottomNavItem({
+  const CollapsibleFloatingNavItem({
     this.icon,
     this.selectedIcon,
     this.child,

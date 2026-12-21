@@ -15,7 +15,7 @@ ScrollMetrics _metrics({required double pixels, required double max}) {
 
 void main() {
   test('collapses scrolling down, expands scrolling up', () {
-    final c = FloatingBottomNavbarController();
+    final c = CollapsibleFloatingNavController();
     c.handleScrollMetrics(_metrics(pixels: 0, max: 1000));
     c.handleScrollMetrics(_metrics(pixels: 100, max: 1000));
     expect(c.collapsed.value, isTrue);
@@ -25,7 +25,7 @@ void main() {
   });
 
   test('short pages never collapse', () {
-    final c = FloatingBottomNavbarController();
+    final c = CollapsibleFloatingNavController();
     c.handleScrollMetrics(_metrics(pixels: 0, max: 50));
     c.handleScrollMetrics(_metrics(pixels: 100, max: 50));
     expect(c.collapsed.value, isFalse);
@@ -33,14 +33,14 @@ void main() {
   });
 
   test('always expands near the top', () {
-    final c = FloatingBottomNavbarController(initiallyCollapsed: true);
+    final c = CollapsibleFloatingNavController(initiallyCollapsed: true);
     c.handleScrollMetrics(_metrics(pixels: 10, max: 1000));
     expect(c.collapsed.value, isFalse);
     c.dispose();
   });
 
   test('manual collapse, expand, toggle, reset', () {
-    final c = FloatingBottomNavbarController();
+    final c = CollapsibleFloatingNavController();
     c.collapse();
     expect(c.collapsed.value, isTrue);
     c.toggle();
@@ -52,7 +52,7 @@ void main() {
   });
 
   test('disabled controller never collapses', () {
-    final c = FloatingBottomNavbarController(enabled: false);
+    final c = CollapsibleFloatingNavController(enabled: false);
     c.handleScrollMetrics(_metrics(pixels: 0, max: 1000));
     c.handleScrollMetrics(_metrics(pixels: 200, max: 1000));
     expect(c.collapsed.value, isFalse);

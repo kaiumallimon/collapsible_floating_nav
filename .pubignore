@@ -3,3 +3,5 @@ pana-report.txt
 build/
 publish.log 
 *.iml
+/pubspec.lock 
+/coverage/ 

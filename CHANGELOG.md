@@ -4,7 +4,7 @@ Initial release.
 
 - Floating pill bottom navigation bar with sliding selection indicator.
 - Scroll-collapse to a circular button via
-  `FloatingBottomNavbarController`, with live enable/disable and tunable
+  `CollapsibleFloatingNavController`, with live enable/disable and tunable
   thresholds.
 - Detached circular back-button mode for nested routes. Collapsed while
   nested shows only the back button; tapping it expands first.
@@ -21,7 +21,7 @@ Initial release.
 - Custom item widgets, per-item colors, disabled items, tooltips,
   semantics, builder escape hatches for item, badge, collapsed content,
   and back button.
-- `FloatingBottomNavbarTheme` theme extension.
+- `CollapsibleFloatingNavTheme` theme extension.
 - RTL and reduced-motion support.
 - Zero third-party dependencies. Example app with a live control panel
   plus a separate go_router example.

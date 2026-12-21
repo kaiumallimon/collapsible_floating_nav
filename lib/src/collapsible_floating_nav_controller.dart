@@ -1,12 +1,12 @@
 import 'package:flutter/widgets.dart';
 
-/// Drives the scroll-collapse behavior of `FloatingBottomNavbar`.
+/// Drives the scroll-collapse behavior of `CollapsibleFloatingNav`.
 ///
 /// Wire [handleScrollNotification] into a [NotificationListener] around
 /// your scrollable body, and listen to [collapsed] to rebuild the bar:
 ///
 /// ```dart
-/// final controller = FloatingBottomNavbarController();
+/// final controller = CollapsibleFloatingNavController();
 ///
 /// Scaffold(
 ///   extendBody: true,
@@ -16,7 +16,7 @@ import 'package:flutter/widgets.dart';
 ///   ),
 ///   bottomNavigationBar: ValueListenableBuilder<bool>(
 ///     valueListenable: controller.collapsed,
-///     builder: (_, collapsed, _) => FloatingBottomNavbar(
+///     builder: (context, collapsed, child) => CollapsibleFloatingNav(
 ///       collapsed: collapsed,
 ///       onExpand: controller.expand,
 ///       // ...
@@ -27,9 +27,9 @@ import 'package:flutter/widgets.dart';
 ///
 /// Scrolling down shrinks the bar to a circular button, scrolling up
 /// restores it. Short pages that only bounce never collapse the bar.
-class FloatingBottomNavbarController {
+class CollapsibleFloatingNavController {
   /// Creates a controller with configurable scroll thresholds.
-  FloatingBottomNavbarController({
+  CollapsibleFloatingNavController({
     this.minScrollableExtent = 120,
     this.collapseAfterPixels = 80,
     this.scrollDeltaThreshold = 6,

@@ -5,33 +5,33 @@ import 'package:flutter/material.dart';
 
 import 'collapsible_floating_nav_style.dart';
 
-/// App-wide default style for `FloatingBottomNavbar`.
+/// App-wide default style for `CollapsibleFloatingNav`.
 ///
 /// Add it to [ThemeData.extensions] to style every navigation bar in
 /// the app once. A style passed directly to the widget overrides
 /// individual fields of this theme style.
 @immutable
-class FloatingBottomNavbarTheme
-    extends ThemeExtension<FloatingBottomNavbarTheme> {
+class CollapsibleFloatingNavTheme
+    extends ThemeExtension<CollapsibleFloatingNavTheme> {
   /// Creates a navigation bar theme with the given default [style].
-  const FloatingBottomNavbarTheme({required this.style});
+  const CollapsibleFloatingNavTheme({required this.style});
 
   /// The default style applied to navigation bars in this theme.
-  final FloatingBottomNavbarStyle style;
+  final CollapsibleFloatingNavStyle style;
 
   @override
-  FloatingBottomNavbarTheme copyWith({FloatingBottomNavbarStyle? style}) {
-    return FloatingBottomNavbarTheme(style: style ?? this.style);
+  CollapsibleFloatingNavTheme copyWith({CollapsibleFloatingNavStyle? style}) {
+    return CollapsibleFloatingNavTheme(style: style ?? this.style);
   }
 
   @override
-  FloatingBottomNavbarTheme lerp(
-    ThemeExtension<FloatingBottomNavbarTheme>? other,
+  CollapsibleFloatingNavTheme lerp(
+    ThemeExtension<CollapsibleFloatingNavTheme>? other,
     double t,
   ) {
-    if (other is! FloatingBottomNavbarTheme) return this;
-    return FloatingBottomNavbarTheme(
-      style: FloatingBottomNavbarStyle.lerp(style, other.style, t),
+    if (other is! CollapsibleFloatingNavTheme) return this;
+    return CollapsibleFloatingNavTheme(
+      style: CollapsibleFloatingNavStyle.lerp(style, other.style, t),
     );
   }
 }

@@ -4,7 +4,7 @@
 import 'package:flutter/material.dart';
 
 /// How the navigation bar surface is rendered.
-enum FloatingNavSurfaceMode {
+enum CollapsibleFloatingNavSurfaceMode {
   /// Opaque solid surface. Best performance, the default.
   solid,
 
@@ -17,7 +17,7 @@ enum FloatingNavSurfaceMode {
 }
 
 /// When item labels are visible.
-enum FloatingNavLabelVisibility {
+enum CollapsibleFloatingNavLabelVisibility {
   /// Labels are always visible.
   always,
 
@@ -29,7 +29,7 @@ enum FloatingNavLabelVisibility {
 }
 
 /// Which side the detached back button sits on.
-enum FloatingNavBackButtonPosition {
+enum CollapsibleFloatingNavBackButtonPosition {
   /// Start side (left in LTR, right in RTL).
   leading,
 
@@ -37,17 +37,17 @@ enum FloatingNavBackButtonPosition {
   trailing,
 }
 
-/// Visual and behavioral customization for `FloatingBottomNavbar`.
+/// Visual and behavioral customization for `CollapsibleFloatingNav`.
 ///
 /// Every field is optional. Unset fields fall back to the ambient
-/// `FloatingBottomNavbarTheme`, then to defaults derived from the
+/// `CollapsibleFloatingNavTheme`, then to defaults derived from the
 /// Material [Theme] and [ColorScheme], matching the reference design:
 /// a 64px floating pill, sliding indicator, and a gradient fade behind
 /// the bar.
 @immutable
-class FloatingBottomNavbarStyle {
+class CollapsibleFloatingNavStyle {
   /// Creates a style. All fields are optional overrides.
-  const FloatingBottomNavbarStyle({
+  const CollapsibleFloatingNavStyle({
     this.height,
     this.margin,
     this.topPadding,
@@ -155,8 +155,8 @@ class FloatingBottomNavbarStyle {
   /// Gap between icon and label. Default 3.
   final double? iconLabelGap;
 
-  /// Surface rendering mode. Default [FloatingNavSurfaceMode.solid].
-  final FloatingNavSurfaceMode? surfaceMode;
+  /// Surface rendering mode. Default [CollapsibleFloatingNavSurfaceMode.solid].
+  final CollapsibleFloatingNavSurfaceMode? surfaceMode;
 
   /// Pill background color. Defaults to white in light mode and a dark
   /// surface color in dark mode.
@@ -270,8 +270,8 @@ class FloatingBottomNavbarStyle {
   /// heavier weight.
   final TextStyle? selectedLabelStyle;
 
-  /// When labels are visible. Default [FloatingNavLabelVisibility.always].
-  final FloatingNavLabelVisibility? labelVisibility;
+  /// When labels are visible. Default [CollapsibleFloatingNavLabelVisibility.always].
+  final CollapsibleFloatingNavLabelVisibility? labelVisibility;
 
   /// Selected item color. Defaults to [ColorScheme.primary].
   final Color? selectedColor;
@@ -346,8 +346,8 @@ class FloatingBottomNavbarStyle {
   /// Back button icon color. Defaults to the theme on-surface color.
   final Color? backButtonIconColor;
 
-  /// Back button side. Default [FloatingNavBackButtonPosition.leading].
-  final FloatingNavBackButtonPosition? backButtonPosition;
+  /// Back button side. Default [CollapsibleFloatingNavBackButtonPosition.leading].
+  final CollapsibleFloatingNavBackButtonPosition? backButtonPosition;
 
   /// Back button border color. No border by default.
   final Color? backButtonBorderColor;
@@ -364,9 +364,9 @@ class FloatingBottomNavbarStyle {
   final bool? enableHaptics;
 
   /// Returns a style where unset fields fall back to [other].
-  FloatingBottomNavbarStyle merge(FloatingBottomNavbarStyle? other) {
+  CollapsibleFloatingNavStyle merge(CollapsibleFloatingNavStyle? other) {
     if (other == null) return this;
-    return FloatingBottomNavbarStyle(
+    return CollapsibleFloatingNavStyle(
       height: height ?? other.height,
       margin: margin ?? other.margin,
       topPadding: topPadding ?? other.topPadding,
@@ -456,17 +456,17 @@ class FloatingBottomNavbarStyle {
   /// Linearly interpolates between two styles for theme animation.
   ///
   /// Non-interpolatable fields switch at the midpoint.
-  static FloatingBottomNavbarStyle lerp(
-    FloatingBottomNavbarStyle? a,
-    FloatingBottomNavbarStyle? b,
+  static CollapsibleFloatingNavStyle lerp(
+    CollapsibleFloatingNavStyle? a,
+    CollapsibleFloatingNavStyle? b,
     double t,
   ) {
-    if (a == null && b == null) return const FloatingBottomNavbarStyle();
+    if (a == null && b == null) return const CollapsibleFloatingNavStyle();
     if (a == null) return b!;
     if (b == null) return a;
     double? lerpDouble(double? x, double? y) =>
         x == null || y == null ? (t < 0.5 ? x : y) : x + (y - x) * t;
-    return FloatingBottomNavbarStyle(
+    return CollapsibleFloatingNavStyle(
       height: lerpDouble(a.height, b.height),
       margin: lerpDouble(a.margin, b.margin),
       backgroundColor: Color.lerp(a.backgroundColor, b.backgroundColor, t),
