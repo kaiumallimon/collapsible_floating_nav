@@ -5,3 +5,5 @@ publish.log
 *.iml
 /pubspec.lock 
 /coverage/ 
+.github/ 
+CONTRIBUTING.md 
